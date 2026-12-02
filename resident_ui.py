@@ -41,10 +41,10 @@ def jargon(term, text):
     """Wrap display text in a tap-to-explain span. `term` must be a fixed key from the JS dictionary."""
     return f'<span class="jargon" data-jargon="{term}">{text}</span>'
 
-# Verified Ware River record from finer-than-hourly gauge data (Oct 11, 2026, 9:30 AM EDT).
-# The hourly archive cannot resolve sub-hourly peaks, so the record is carried as a constant.
-VERIFIED_RECORD_FT = 4.11
-VERIFIED_RECORD_TS = '2026-10-11 09:30:00 EDT'
+# Verified Ware River record (Nov 26, 2026, 9:00 AM EST; hourly archive stage 7.32 ft,
+# sub-hourly max 7.35 ft). Carried as a floor so the record survives if the archive is ever trimmed.
+VERIFIED_RECORD_FT = 7.32
+VERIFIED_RECORD_TS = '2026-11-26 09:00:00 EST'
 # Maximum gauge stage in the paired observer dataset (models/scientific_evidence.json).
 LOCAL_DEPTH_EVIDENCE_MAX_FT = 5.54
 
