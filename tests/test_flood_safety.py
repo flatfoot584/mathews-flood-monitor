@@ -273,13 +273,20 @@ class FloodSafetyTests(unittest.TestCase):
         self.assertEqual(send.call_count,2)
 
     def test_extreme_observed_stage_escalates_with_flat_forecast(self):
+        def flat_forecast(observed_stage):
+            status = fixture(observed_stage, 7.2)
+            # Keep the unrelated imminent-crest reminder outside its alert window.
+            crest = datetime.now(timezone.utc) + timedelta(hours=10)
+            status['forecast_48h_outlook']['peak_hazard_time_local'] = crest.isoformat()
+            return status
+
         with patch.object(alerts, 'send_ntfy_push', return_value=True) as send:
-            alerts.evaluate_and_dispatch_alerts(fixture(7.0, 7.2), self.state_file)
-            stale = fixture(8.05, 7.2)
+            alerts.evaluate_and_dispatch_alerts(flat_forecast(7.0), self.state_file)
+            stale = flat_forecast(8.05)
             stale['current_conditions']['observation_timestamp_local'] = (
                 datetime.now(timezone.utc) - timedelta(hours=3)).isoformat()
             self.assertFalse(alerts.evaluate_and_dispatch_alerts(stale, self.state_file))
-            status = fixture(8.05, 7.2)
+            status = flat_forecast(8.05)
             with patch.object(alerts, 'send_ntfy_push', return_value=False):
                 with self.assertRaises(alerts.DeliveryError):
                     alerts.evaluate_and_dispatch_alerts(status, self.state_file)
@@ -290,7 +297,7 @@ class FloodSafetyTests(unittest.TestCase):
             self.assertIn('observed at 8.05 ft MLLW', send.call_args.kwargs['message'])
             self.assertFalse(alerts.evaluate_and_dispatch_alerts(status, self.state_file))
             self.assertEqual(send.call_count, 2)
-            self.assertTrue(alerts.evaluate_and_dispatch_alerts(fixture(8.5, 7.2), self.state_file))
+            self.assertTrue(alerts.evaluate_and_dispatch_alerts(flat_forecast(8.5), self.state_file))
 
     def test_extreme_stage_is_preserved_through_archive_and_dashboard(self):
         status = fixture(9.5, 10.25)
