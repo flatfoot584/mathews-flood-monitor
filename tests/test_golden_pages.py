@@ -7,8 +7,11 @@ An intentional content change fails this test; review the change, then run:
     GOLDEN_UPDATE=1 python3 -m unittest tests.test_golden_pages
     GOLDEN_DUMP=/some/dir python3 -m unittest tests.test_golden_pages   # write HTML to diff
 
-Fixtures live in tests/fixtures/golden (copy of a real deployed status, snapshots of
-the model JSON the pages read, and the community assets used for cache-busting hashes).
+Fixtures live in tests/fixtures/golden: one folder per scenario holding a real deployed
+status plus its CSVs (calm = Tier 0, Dec 7 2026; nuisance = Tier 1, Ware 4.22 ft, Nov 26 04:10 UTC;
+moderate = Tier 2, 4.50 ft, Nov 26 02:46 UTC; peak = Tier 3 record, 7.35 ft, Nov 26 14:48 UTC;
+nogauge = 'Unknown (gauge missing or stale)' degraded state, Nov 23 04:06 UTC), and shared snapshots of the model JSON the
+pages read and the community assets used for cache-busting hashes.
 """
 import csv
 import hashlib
@@ -43,8 +46,9 @@ def read_csv(path):
 
 
 class GoldenPageTests(unittest.TestCase):
-    def render(self, offset):
-        status = json.loads((FIXTURES / 'status.json').read_text())
+    def render(self, scenario, offset):
+        base = FIXTURES / scenario
+        status = json.loads((base / 'status.json').read_text())
         generated = runtime_safety.parse_timestamp(status['status_generated_at_utc'])
         clock = frozen_datetime(generated + offset)
         original = os.getcwd()
@@ -58,7 +62,7 @@ class GoldenPageTests(unittest.TestCase):
                      patch.object(dashboard, 'datetime', clock), \
                      patch.object(resident_ui, 'flood_anchor',
                                   return_value=(7.32, '2026-11-26 09:30:00 EST')):
-                    obs, fcst = read_csv(FIXTURES / 'obs.csv'), read_csv(FIXTURES / 'fcst.csv')
+                    obs, fcst = read_csv(base / 'obs.csv'), read_csv(base / 'fcst.csv')
                     summary = read_csv(FIXTURES / 'observer_summary.csv')
                     return {
                         'index': dashboard.build_index_html(status, obs, fcst),
@@ -72,9 +76,14 @@ class GoldenPageTests(unittest.TestCase):
             finally:
                 os.chdir(original)
 
+    SCENARIOS = ('calm', 'nuisance', 'moderate', 'peak', 'nogauge')   # real deployed statuses
+
     def scenarios(self):
-        return {'fresh': self.render(timedelta(minutes=10)),
-                'stale': self.render(timedelta(days=2))}
+        out = {}
+        for scenario in self.SCENARIOS:
+            out[f'{scenario}-fresh'] = self.render(scenario, timedelta(minutes=10))
+            out[f'{scenario}-stale'] = self.render(scenario, timedelta(days=2))
+        return out
 
     def test_pages_match_golden_hashes_and_are_deterministic(self):
         first, second = self.scenarios(), self.scenarios()
