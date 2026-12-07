@@ -17,6 +17,13 @@ class TriggerWorkerTests(unittest.TestCase):
         config_crons = set(re.findall(r'"([^"]+ \* \* \*)"', config))
         self.assertEqual(job_crons, config_crons)
 
+    def test_only_the_worker_triggers_updates_and_health_keeps_its_backup_schedule(self):
+        update = Path('.github/workflows/update_flood_monitor.yml').read_text()
+        health = Path('.github/workflows/pipeline_health.yml').read_text()
+        self.assertNotRegex(update, r'(?m)^\s*schedule:', 'update workflow must be triggered by the Worker only')
+        self.assertIn('workflow_dispatch:', update)
+        self.assertRegex(health, r'(?m)^\s*schedule:')   # independent backup watchdog
+
     def test_worker_never_embeds_a_token(self):
         for path in Path('ops/trigger-worker').iterdir():
             if not path.is_file():  # e.g. wrangler's local .wrangler/ cache

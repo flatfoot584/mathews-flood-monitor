@@ -1,9 +1,11 @@
 name: Update Mathews County Flood Monitor
 
 on:
-  schedule:
-    # Avoid top-of-hour contention. GitHub's schedule is best effort.
-    - cron: '7,37 * * * *'
+  # No `schedule:` here on purpose. GitHub's cron is best-effort (measured ~6 runs/day instead of 48,
+  # gaps up to ~18 h) and overlapped with the Cloudflare Worker (ops/trigger-worker), whose dispatches
+  # now start this workflow on a calm/event cadence. A second trigger caused overlapping runs, and
+  # `cancel-in-progress` could then cancel one mid-run. Fallback if the Worker ever stops:
+  # pipeline_health.yml keeps its own schedule and re-dispatches this workflow once it is >90 min overdue.
   workflow_dispatch:
   push:
     branches: [main]

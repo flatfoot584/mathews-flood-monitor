@@ -49,7 +49,10 @@ python3 publish_site.py
 
 The GitHub workflow separately dispatches eligible community alerts. Use
 `check_alerts.py --dry-run --ntfy` for local evaluation without sending messages.
-GitHub's requested 30-minute schedule remains best effort; timestamp-based freshness
+Runs are started by a Cloudflare Worker (`ops/trigger-worker`: about every 30 min when calm,
+every 15 min when conditions are elevated), because GitHub's own cron is best effort and was
+removed from the update workflow. `pipeline_health.yml` keeps a GitHub schedule as an independent
+backup that retries the update once it is >90 min overdue. Timestamp-based freshness
 checks detect stale output. `check_pipeline_health.py` supports independent monitoring.
 
 Node is needed only to rebuild the committed stylesheet after template changes:
