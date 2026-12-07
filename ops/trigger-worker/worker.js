@@ -46,7 +46,7 @@ export default {
     const url = new URL(request.url);
     const which = url.searchParams.get('run');
     const workflow = { update: 'update_flood_monitor.yml', health: 'pipeline_health.yml' }[which];
-    if (!workflow || request.headers.get('Authorization') !== `Bearer ${env.GH_TOKEN}`) {
+    if (!workflow || !env.GH_TOKEN || request.headers.get('Authorization') !== `Bearer ${env.GH_TOKEN}`) {
       return new Response('not found', { status: 404 });
     }
     await dispatch(env, workflow);
