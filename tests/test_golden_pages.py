@@ -11,7 +11,9 @@ Fixtures live in tests/fixtures/golden: one folder per scenario holding a real d
 status plus its CSVs (calm = Tier 0, Dec 7 2026; nuisance = Tier 1, Ware 4.22 ft, Nov 26 04:10 UTC;
 moderate = Tier 2, 4.50 ft, Nov 26 02:46 UTC; peak = Tier 3 record, 7.35 ft, Nov 26 14:48 UTC;
 nogauge = 'Unknown (gauge missing or stale)' degraded state, Nov 23 04:06 UTC), and shared snapshots of the model JSON the
-pages read and the community assets used for cache-busting hashes.
+pages read. NOTE: safe_template derives the ?v=<hash> asset URLs from the real repo
+assets/community.js|css (found via __file__), so editing those files changes every page hash
+by design; review, then GOLDEN_UPDATE=1.
 """
 import csv
 import hashlib
@@ -54,12 +56,10 @@ class GoldenPageTests(unittest.TestCase):
         original = os.getcwd()
         with tempfile.TemporaryDirectory() as directory:
             shutil.copytree(FIXTURES / 'models', Path(directory) / 'models')
-            shutil.copytree(FIXTURES / 'assets', Path(directory) / 'assets')
             os.chdir(directory)
             try:
                 with patch.object(runtime_safety, 'datetime', clock), \
                      patch.object(resident_ui, 'datetime', clock), \
-                     patch.object(dashboard, 'datetime', clock), \
                      patch.object(resident_ui, 'flood_anchor',
                                   return_value=(7.32, '2026-11-26 09:30:00 EST')):
                     obs, fcst = read_csv(base / 'obs.csv'), read_csv(base / 'fcst.csv')
