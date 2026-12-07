@@ -24,6 +24,14 @@ Original observer logs, notebook images, internal notes/setup guides and private
 analysis material are retained outside this repository. Their names are ignored to
 prevent accidental re-addition. Deleting current files does not erase Git history.
 
+Only state that must persist between runs is committed by the workflow:
+`latest_status.json`, `alert_state.json`, `archive_hourly_observations.csv`,
+`issued_forecast_archive.csv`, `models/live_verification.json` and
+`models/scientific_evidence.json`. The HTML pages and the rolling snapshot CSVs
+(`forecast_48h.csv`, `realtime_recent_observations.csv`) are regenerated every run
+and published through the Pages artifact only; they are git-ignored. CSV street
+columns store `{street: depth_in}` JSON, since street metadata is static.
+
 GitHub Pages is built by `publish_site.py`, which copies only explicitly approved
 public files into a clean artifact. It excludes alert state, private data, internal
 documents, and arbitrary HTML files. Public help/about/science pages remain available.

@@ -55,3 +55,26 @@ backfill_ware_river_history.py
 *.pem
 *.key
 *.tfstate*
+
+# --- Repo slimming (see FINDINGS_AND_DECISIONS.md): derived and one-off material stays local ---
+# Generated every run and shipped through the Pages artifact (publish_site.py), never committed.
+/index.html
+/flood_dashboard.html
+/alerts.html
+/subscribe.html
+/about.html
+/guide.html
+/data.html
+/science.html
+/forecast_48h.csv
+/realtime_recent_observations.csv
+# Training outputs (regenerate with train_predictive_models.py)
+models/*.pkl
+# Third-party reviews/snapshots, raw NOAA/USGS source downloads, personal notes
+reviews/
+8637689-Yorktown-USCG-Training-Center-data/
+Windmill-point-data/
+ware_river_stage_2021_2024.csv
+ware_river_hourly_2021_2024.csv
+Ware_River_WRVV2_HMIRA_observed.csv
+Fix openmap data.txt
