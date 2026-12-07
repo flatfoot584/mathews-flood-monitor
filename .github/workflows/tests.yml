@@ -1,5 +1,10 @@
 name: Flood safety regression tests
 on:
+  schedule:
+    # Daily drift check: surfaces time- or data-dependent test failures without
+    # blocking the 30-minute collection pipeline.
+    - cron: '23 9 * * *'
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]

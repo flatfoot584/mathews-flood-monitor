@@ -48,7 +48,11 @@ jobs:
           path: .cache/api
           key: flood-api-${{ github.run_id }}
           restore-keys: flood-api-
+      # Tests gate code changes (push) only. Scheduled/manual data refreshes run the
+      # already-tested main branch; a flaky or time-dependent test must never block
+      # data collection or flood alerts. tests.yml also runs daily to catch drift.
       - name: Regression checks
+        if: github.event_name == 'push'
         run: python3 -m unittest discover -s tests -v
       - name: Fetch timestamped observations and forecasts
         run: python3 ingest_realtime.py
