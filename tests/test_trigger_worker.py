@@ -17,6 +17,8 @@ class TriggerWorkerTests(unittest.TestCase):
 
     def test_worker_never_embeds_a_token(self):
         for path in Path('ops/trigger-worker').iterdir():
+            if not path.is_file():  # e.g. wrangler's local .wrangler/ cache
+                continue
             self.assertNotRegex(path.read_text(), r'gh[pous]_[A-Za-z0-9]{20,}|github_pat_')
 
 
