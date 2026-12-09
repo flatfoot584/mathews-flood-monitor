@@ -1,0 +1,375 @@
+{
+ "schema_version": 1,
+ "zone_id": "gwynns-island",
+ "community_name": "Gwynn's Island and Hudgins area (exploratory)",
+ "description": "EXPLORATORY. Terrain-only screening zone for Gwynn's Island and the adjacent mainland, Mathews County, VA. Reports 'likely affected' by road and never a depth. Built Dec 9, 2026 from USGS 3DEP 2018-2020 1 m lidar read at 8 m, Census TIGER roads, NWS WCKV2 as the reference gauge. No flood observations were used.",
+ "calibration": {
+  "status": "screening",
+  "evidence": {
+   "as_of": "2026-12-09",
+   "ground_truth": "none yet; no calibration",
+   "available_checks": [
+    "Nov 26 2026 peak 5.25 ft MLLW at WCKV2",
+    "NWS impact thresholds at WCKV2 (3.0 and 3.5 ft MLLW)",
+    "USGS Sandy high-water mark 3.5 ft NAVD88 at 37.449,-76.281",
+    "Isabel marks (older datum, unresolved)"
+   ],
+   "validation": "None. Elevation error at 95% confidence is about 0.34 ft in the open and 0.57 ft under vegetation (USGS project report); the gauge offset is from NWS metadata only."
+  }
+ },
+ "benchmark": {
+  "lat": 37.4953,
+  "lon": -76.2832,
+  "location": "Gwynn's Island, Mathews County, VA (area centre; no calibration benchmark)"
+ },
+ "water_reference": {
+  "gauge": "NWS WCKV2 (Piankatank River above Wharf Creek near Hudgins, VA)",
+  "datum_offset_navd88_minus_mllw_ft": -1.1,
+  "note": "NAVD88 = MLLW - 1.10 ft per NWPS metadata for WCKV2. Checked Dec 9 2026 against NOAA VDatum (chesapeak_delaware region): -1.13 ft at the gauge, -1.11 to -1.14 ft across the island and Hudgins; VDatum uncertainty +/-0.31 ft. Agrees within 0.03 ft. Do not reuse for other stations."
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1-meter DEM (VA_UpperMiddleNeck_2018_D18), read at 8 m",
+  "vertical_datum": "NAVD88",
+  "note": "Bare-earth; does not resolve culverts, ditches or road crowns."
+ },
+ "model": {
+  "flood_stage_threshold_ft": 3.0,
+  "surface_depth_slope_in_per_ft": 12.0,
+  "backwater": {
+   "onset_ft": 3.0,
+   "full_ft": 3.5,
+   "pluvial_concentration": 1.0
+  },
+  "passability_depth_in": {
+   "yellow_below": 3.5,
+   "orange_below": 7.5
+  },
+  "_note": "Values here are placeholders the screening engine does not use; flood_stage_threshold_ft and backwater echo the NWS minor and moderate stages at WCKV2."
+ },
+ "sectors": {
+  "marsh_margin": {
+   "name": "Ground 0.3 to 2 ft NAVD88",
+   "invert_mllw_ft": 1.4,
+   "bank_mllw_ft": 3.1,
+   "description": "8% of the pilot box land area. Terrain band only; not a surveyed feature."
+  },
+  "very_low_ground": {
+   "name": "Ground 2 to 3 ft NAVD88",
+   "invert_mllw_ft": 3.1,
+   "bank_mllw_ft": 4.1,
+   "description": "10% of the pilot box land area. Terrain band only; not a surveyed feature."
+  },
+  "low_ground": {
+   "name": "Ground 3 to 4 ft NAVD88",
+   "invert_mllw_ft": 4.1,
+   "bank_mllw_ft": 5.1,
+   "description": "12% of the pilot box land area. Terrain band only; not a surveyed feature."
+  },
+  "moderate_low_ground": {
+   "name": "Ground 4 to 5 ft NAVD88",
+   "invert_mllw_ft": 5.1,
+   "bank_mllw_ft": 6.1,
+   "description": "14% of the pilot box land area. Terrain band only; not a surveyed feature."
+  },
+  "upper_scope_ground": {
+   "name": "Ground 5 to 6 ft NAVD88",
+   "invert_mllw_ft": 6.1,
+   "bank_mllw_ft": 7.1,
+   "description": "19% of the pilot box land area. Terrain band only; not a surveyed feature."
+  }
+ },
+ "sector_behavior": {
+  "marsh_margin": {
+   "pluvial_ponding_status": null,
+   "route": true
+  },
+  "very_low_ground": {
+   "pluvial_ponding_status": null,
+   "route": true
+  },
+  "low_ground": {
+   "pluvial_ponding_status": null,
+   "route": true
+  },
+  "moderate_low_ground": {
+   "pluvial_ponding_status": null,
+   "route": true
+  },
+  "upper_scope_ground": {
+   "pluvial_ponding_status": null,
+   "route": true
+  }
+ },
+ "streets": {
+  "Breezy Way": {
+   "invert_mllw_ft": 1.99,
+   "invert_navd88_ft": 0.89,
+   "high_mllw_ft": 3.21,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4768, -76.2879. Screening only."
+  },
+  "Mill Point Rd": {
+   "invert_mllw_ft": 2.48,
+   "invert_navd88_ft": 1.38,
+   "high_mllw_ft": 9.18,
+   "description": "0.5 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4873, -76.3030. Screening only."
+  },
+  "Point Breeze Rd": {
+   "invert_mllw_ft": 2.81,
+   "invert_navd88_ft": 1.71,
+   "high_mllw_ft": 9.89,
+   "description": "1.9 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4744, -76.2814. Screening only."
+  },
+  "Gum Thicket Rd": {
+   "invert_mllw_ft": 2.83,
+   "invert_navd88_ft": 1.73,
+   "high_mllw_ft": 6.82,
+   "description": "1.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4894, -76.2799. Screening only."
+  },
+  "Old Ferry Rd": {
+   "invert_mllw_ft": 3.33,
+   "invert_navd88_ft": 2.23,
+   "high_mllw_ft": 9.69,
+   "description": "2.9 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4960, -76.3080. Screening only."
+  },
+  "Pine Rd": {
+   "invert_mllw_ft": 3.39,
+   "invert_navd88_ft": 2.29,
+   "high_mllw_ft": 5.38,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5134, -76.2892. Screening only."
+  },
+  "Henry Rd": {
+   "invert_mllw_ft": 3.41,
+   "invert_navd88_ft": 2.31,
+   "high_mllw_ft": 5.01,
+   "description": "0.5 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4939, -76.2844. Screening only."
+  },
+  "Shell Point Ln": {
+   "invert_mllw_ft": 3.42,
+   "invert_navd88_ft": 2.32,
+   "high_mllw_ft": 5.85,
+   "description": "0.3 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4909, -76.2862. Screening only."
+  },
+  "Gwynnville Rd": {
+   "invert_mllw_ft": 3.63,
+   "invert_navd88_ft": 2.53,
+   "high_mllw_ft": 6.74,
+   "description": "1.0 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4894, -76.2873. Screening only."
+  },
+  "Hills Creek Dr": {
+   "invert_mllw_ft": 3.66,
+   "invert_navd88_ft": 2.56,
+   "high_mllw_ft": 5.32,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4870, -76.2736. Screening only."
+  },
+  "Gatten Rd": {
+   "invert_mllw_ft": 3.69,
+   "invert_navd88_ft": 2.59,
+   "high_mllw_ft": 8.32,
+   "description": "0.5 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5120, -76.2916. Screening only."
+  },
+  "Cherry Point Rd": {
+   "invert_mllw_ft": 3.79,
+   "invert_navd88_ft": 2.69,
+   "high_mllw_ft": 9.0,
+   "description": "0.9 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5117, -76.2909. Screening only."
+  },
+  "Callis Wharf Rd": {
+   "invert_mllw_ft": 3.94,
+   "invert_navd88_ft": 2.84,
+   "high_mllw_ft": 9.57,
+   "description": "0.4 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4942, -76.3035. Screening only."
+  },
+  "E Shore Dr": {
+   "invert_mllw_ft": 4.05,
+   "invert_navd88_ft": 2.95,
+   "high_mllw_ft": 6.11,
+   "description": "0.6 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5150, -76.2907. Screening only."
+  },
+  "Hicks Rd": {
+   "invert_mllw_ft": 4.37,
+   "invert_navd88_ft": 3.27,
+   "high_mllw_ft": 9.19,
+   "description": "0.5 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4782, -76.3040. Screening only."
+  },
+  "S Bay Haven Rd": {
+   "invert_mllw_ft": 4.42,
+   "invert_navd88_ft": 3.32,
+   "high_mllw_ft": 6.86,
+   "description": "0.9 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4909, -76.2917. Screening only."
+  },
+  "Ballast Point Rd": {
+   "invert_mllw_ft": 4.43,
+   "invert_navd88_ft": 3.33,
+   "high_mllw_ft": 9.23,
+   "description": "0.4 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4816, -76.3049. Screening only."
+  },
+  "Buckschase Rd": {
+   "invert_mllw_ft": 4.48,
+   "invert_navd88_ft": 3.38,
+   "high_mllw_ft": 6.87,
+   "description": "1.0 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4856, -76.2741. Screening only."
+  },
+  "Spirit Branch Rd": {
+   "invert_mllw_ft": 4.52,
+   "invert_navd88_ft": 3.42,
+   "high_mllw_ft": 8.2,
+   "description": "0.3 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5010, -76.2941. Screening only."
+  },
+  "Millstone Ln": {
+   "invert_mllw_ft": 4.75,
+   "invert_navd88_ft": 3.65,
+   "high_mllw_ft": 5.78,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4916, -76.2921. Screening only."
+  },
+  "Powell Ln": {
+   "invert_mllw_ft": 4.77,
+   "invert_navd88_ft": 3.67,
+   "high_mllw_ft": 8.26,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4979, -76.2942. Screening only."
+  },
+  "Cherry Dr": {
+   "invert_mllw_ft": 4.81,
+   "invert_navd88_ft": 3.71,
+   "high_mllw_ft": 6.91,
+   "description": "0.3 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5134, -76.2912. Screening only."
+  },
+  "Chesapeake Dr": {
+   "invert_mllw_ft": 5.01,
+   "invert_navd88_ft": 3.91,
+   "high_mllw_ft": 6.83,
+   "description": "0.6 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5116, -76.2858. Screening only."
+  },
+  "Seaside Way": {
+   "invert_mllw_ft": 5.05,
+   "invert_navd88_ft": 3.95,
+   "high_mllw_ft": 6.0,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5115, -76.2865. Screening only."
+  },
+  "Cricket Hill Rd": {
+   "invert_mllw_ft": 5.07,
+   "invert_navd88_ft": 3.97,
+   "high_mllw_ft": 10.44,
+   "description": "1.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4911, -76.3108. Screening only."
+  },
+  "Locust Ln": {
+   "invert_mllw_ft": 5.12,
+   "invert_navd88_ft": 4.02,
+   "high_mllw_ft": 5.66,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5125, -76.2866. Screening only."
+  },
+  "Old Cherry Point Rd": {
+   "invert_mllw_ft": 5.2,
+   "invert_navd88_ft": 4.1,
+   "high_mllw_ft": 8.53,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5157, -76.2966. Screening only."
+  },
+  "Reeves Rd": {
+   "invert_mllw_ft": 5.29,
+   "invert_navd88_ft": 4.19,
+   "high_mllw_ft": 9.42,
+   "description": "0.4 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4836, -76.3050. Screening only."
+  },
+  "Mad Calf Ln": {
+   "invert_mllw_ft": 5.33,
+   "invert_navd88_ft": 4.23,
+   "high_mllw_ft": 6.28,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5102, -76.2853. Screening only."
+  },
+  "N Bay Haven Rd": {
+   "invert_mllw_ft": 5.44,
+   "invert_navd88_ft": 4.34,
+   "high_mllw_ft": 6.87,
+   "description": "0.4 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5066, -76.2836. Screening only."
+  },
+  "Captain Hudgins Ln": {
+   "invert_mllw_ft": 5.59,
+   "invert_navd88_ft": 4.49,
+   "high_mllw_ft": 8.64,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4972, -76.2940. Screening only."
+  },
+  "Peachie Ln": {
+   "invert_mllw_ft": 5.65,
+   "invert_navd88_ft": 4.55,
+   "high_mllw_ft": 6.86,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5039, -76.2889. Screening only."
+  },
+  "Hicksville Rd": {
+   "invert_mllw_ft": 5.66,
+   "invert_navd88_ft": 4.56,
+   "high_mllw_ft": 10.32,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4768, -76.3124. Screening only."
+  },
+  "Pineneedle Ln": {
+   "invert_mllw_ft": 5.85,
+   "invert_navd88_ft": 4.75,
+   "high_mllw_ft": 6.52,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5005, -76.2890. Screening only."
+  },
+  "Duck Pond Ln": {
+   "invert_mllw_ft": 6.07,
+   "invert_navd88_ft": 4.97,
+   "high_mllw_ft": 6.65,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5059, -76.2859. Screening only."
+  },
+  "Sweet Gum Dr": {
+   "invert_mllw_ft": 6.21,
+   "invert_navd88_ft": 5.11,
+   "high_mllw_ft": 7.17,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4988, -76.2766. Screening only."
+  },
+  "Triangle Rd": {
+   "invert_mllw_ft": 6.35,
+   "invert_navd88_ft": 5.25,
+   "high_mllw_ft": 8.3,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5152, -76.2970. Screening only."
+  },
+  "Bingo Blvd": {
+   "invert_mllw_ft": 6.37,
+   "invert_navd88_ft": 5.27,
+   "high_mllw_ft": 7.23,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4997, -76.2783. Screening only."
+  },
+  "Risby Town Rd": {
+   "invert_mllw_ft": 6.53,
+   "invert_navd88_ft": 5.43,
+   "high_mllw_ft": 9.16,
+   "description": "0.4 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4951, -76.2993. Screening only."
+  },
+  "Dove Cote Ln": {
+   "invert_mllw_ft": 6.66,
+   "invert_navd88_ft": 5.56,
+   "high_mllw_ft": 9.25,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4835, -76.3123. Screening only."
+  },
+  "Driftwood Dr": {
+   "invert_mllw_ft": 6.72,
+   "invert_navd88_ft": 5.62,
+   "high_mllw_ft": 7.2,
+   "description": "0.2 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5026, -76.2796. Screening only."
+  },
+  "McAuleys Aly": {
+   "invert_mllw_ft": 6.79,
+   "invert_navd88_ft": 5.69,
+   "high_mllw_ft": 7.5,
+   "description": "0.1 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5025, -76.2788. Screening only."
+  },
+  "Saunders Ln": {
+   "invert_mllw_ft": 6.83,
+   "invert_navd88_ft": 5.73,
+   "high_mllw_ft": 7.47,
+   "description": "0.3 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5015, -76.2802. Screening only."
+  },
+  "Richmond Rd": {
+   "invert_mllw_ft": 6.88,
+   "invert_navd88_ft": 5.78,
+   "high_mllw_ft": 7.41,
+   "description": "0.3 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.5014, -76.2827. Screening only."
+  },
+  "Holly Cove Ln": {
+   "invert_mllw_ft": 7.09,
+   "invert_navd88_ft": 5.99,
+   "high_mllw_ft": 9.16,
+   "description": "0.3 mi sampled at 10 m from an 8 m 2018-2020 lidar DEM; invert is the 5th percentile of road elevation (lowest sustained dip), high is the 90th. Lowest area near 37.4797, -76.3086. Screening only."
+  }
+ }
+}
