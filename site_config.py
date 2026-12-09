@@ -5,5 +5,5 @@ GitHub issue form (needs a free GitHub account). Contains no personal data; the 
 """
 SITE_URL = 'https://flatfoot584.github.io/mathews-flood-monitor/'
 SITE_NAME = 'Mathews Flood Monitor'
-FEEDBACK_FORM_URL = ''
+FEEDBACK_FORM_URL = 'https://forms.gle/2HszRmiyTJVUNts17'
 GITHUB_ISSUES_URL = 'https://github.com/flatfoot584/mathews-flood-monitor/issues/new'
