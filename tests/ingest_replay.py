@@ -5,6 +5,7 @@ pipeline's own fetch cache from a real run at 2026-10-18 05:28 UTC). The network
 fetch_json serves them through its normal cache path, which exercises every fetch_* parser. The
 clock is frozen. Outputs are written to a temp directory and returned as canonical bytes.
 """
+import contextlib
 import gzip
 import json
 import os
@@ -17,6 +18,7 @@ from unittest.mock import patch
 import urllib.error
 
 import ingest_realtime as ingest
+import ingestion.archive, ingestion.forecast, ingestion.hourly, ingestion.status  # noqa: F401  (clock is patched in each)
 import runtime_safety
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'ingest'
@@ -31,6 +33,13 @@ def _frozen():
         def now(cls, tz=None):
             return FROZEN_NOW.astimezone(tz) if tz else FROZEN_NOW.replace(tzinfo=None)
     return Frozen
+
+
+def _clock_modules():
+    """Every module on the ingest path that reads the clock through a module-level `datetime`."""
+    return [m for name, m in sorted(sys.modules.items())
+            if (name in ('ingest_realtime', 'runtime_safety') or name.startswith('ingestion.'))
+            and getattr(m, 'datetime', None) is datetime]
 
 
 def _no_network(*args, **kwargs):
@@ -59,12 +68,13 @@ def run_replay():
         ingest.FORECAST_ISSUED_AT = None
         os.chdir(work)
         try:
-            with patch.dict(os.environ, {'FLOOD_CACHE_DIR': str(cache)}), \
-                 patch.object(ingest, 'datetime', clock), \
-                 patch.object(runtime_safety, 'datetime', clock), \
-                 patch('urllib.request.urlopen', _no_network), \
-                 patch('time.sleep', lambda *_: None), \
-                 patch.object(sys, 'argv', ['ingest_realtime.py', '--quiet']):
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(patch.dict(os.environ, {'FLOOD_CACHE_DIR': str(cache)}))
+                for module in _clock_modules():
+                    stack.enter_context(patch.object(module, 'datetime', clock))
+                stack.enter_context(patch('urllib.request.urlopen', _no_network))
+                stack.enter_context(patch('time.sleep', lambda *_: None))
+                stack.enter_context(patch.object(sys, 'argv', ['ingest_realtime.py', '--quiet']))
                 ingest.main()
             return {name: canonical(name, (work / name).read_bytes()) for name in OUTPUTS}
         finally:
