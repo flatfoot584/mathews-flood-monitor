@@ -217,7 +217,7 @@ def build_about_html(status):
     <section class="bg-amber-50 border-2 border-amber-600 rounded-2xl p-6 sm:p-8 space-y-3">
       <h2 class="text-xl font-bold text-slate-900">Exploring the rest of the county (unverified research)</h2>
       <p class="text-sm text-slate-700 leading-relaxed">
-        The estimates on this site are checked only for Blackwater and Mobjack Bay Estates. We are researching whether the same approach can reach other parts of Mathews County, starting with Gwynn's Island. That work is <strong>exploratory and unverified</strong>: it shows which roads a given water level <em>could</em> reach, never a depth and never an alert, and it has not been checked against any flooding there.
+        The estimates on this site are checked only for Blackwater and Mobjack Bay Estates. We are researching whether the same approach can reach other parts of Mathews County, starting with Gwynn's Island. That work is <strong>exploratory and unverified</strong>: it shows which roads a given water level <em>could</em> reach and a rough, unverified estimate of how high the water would stand above each road's lowest dip. It is never an alert, and it has not been checked against any flooding there.
       </p>
       <p class="text-sm"><a class="font-semibold text-sky-800 underline" href="gwynns_island.html">See the exploratory Gwynn's Island page</a></p>
     </section>

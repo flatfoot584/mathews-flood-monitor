@@ -5,6 +5,15 @@
   var G = JSON.parse(document.getElementById('pilot-geo').textContent);
   var OFF = P.gauge.datum_offset_navd88_minus_mllw_ft;
   var STALE_MIN = 90;
+  var PER_FT = P.estimate.inches_per_foot, PM = P.estimate.plus_minus_in;
+  // Rough height of the gauge level above a road's lowest dip (inches). Same formula as pilot_zone.water_above_low_point_in.
+  function waterIn(level, invert) { return Math.max(0, (level - invert) * PER_FT); }
+  function range(inches) {
+    var lo = Math.max(0, Math.round(inches - PM)), hi = Math.round(inches + PM);
+    return lo + '\u2013' + hi + ' in';
+  }
+  function band(inches) { return inches <= 0 ? 0 : inches < 6 ? 1 : inches < 18 ? 2 : 3; }
+  var BAND_COLOR = ['#1d5f94', '#d97706', '#dc2626', '#7f1d1d'];
   var roads = P.roads.slice().sort(function (a, b) { return a.reached_at_mllw_ft - b.reached_at_mllw_ft; });
   var nowMs = Date.now();
 
@@ -49,10 +58,10 @@
   roads.forEach(function (r) {
     (G.streets[r.name] || []).forEach(function (p) {
       var line = poly(p, { 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-      var tip = el('title', {}, r.name + ': could be reached once the gauge is at or above ' + r.reached_at_mllw_ft.toFixed(1) + ' ft', true);
+      var tip = el('title', {}, '', true);
       line.appendChild(tip);
       map.appendChild(line);
-      segs.push({ node: line, level: r.reached_at_mllw_ft });
+      segs.push({ node: line, tip: tip, road: r });
     });
   });
 
@@ -62,24 +71,32 @@
     var tr = el('tr'); tr.appendChild(el('td', {}, r.name));
     tr.appendChild(el('td', {}, r.reached_at_mllw_ft.toFixed(1) + ' ft'));
     var st = el('td'); tr.appendChild(st); tbody.appendChild(tr);
-    return st;
+    var est = el('td'); tr.appendChild(est);
+    return { state: st, est: est };
   });
 
   var slider = $('pilot-level');
   function update() {
     var level = parseFloat(slider.value);
     var hit = reached(level).length;
-    segs.forEach(function (s) { s.node.setAttribute('stroke', level >= s.level ? '#b91c1c' : '#1d5f94'); });
+    var deepest = 0;
+    segs.forEach(function (s) {
+      var inches = waterIn(level, s.road.reached_at_mllw_ft);
+      s.node.setAttribute('stroke', BAND_COLOR[band(inches)]);
+      s.tip.textContent = s.road.name + ': ' + (inches > 0 ? 'about ' + range(inches) + ' of water above its lowest dip (rough estimate, unverified)' : 'not reached at this level');
+    });
     roads.forEach(function (r, i) {
-      var on = level >= r.reached_at_mllw_ft;
-      rows[i].textContent = on ? 'could be reached' : 'not reached';
-      rows[i].className = on ? 'hit' : 'no';
+      var inches = waterIn(level, r.reached_at_mllw_ft);
+      if (inches > deepest) deepest = inches;
+      rows[i].state.textContent = inches > 0 ? 'could be reached' : 'not reached';
+      rows[i].state.className = inches > 0 ? 'hit' : 'no';
+      rows[i].est.textContent = inches > 0 ? range(inches) : '';
     });
     $('pilot-level-mllw').textContent = level.toFixed(2);
     $('pilot-level-navd').textContent = (level + OFF).toFixed(2);
     $('pilot-count').textContent = hit + ' of ' + roads.length;
     $('pilot-count-note').textContent = hit
-      ? 'assessed roads whose lowest dip is at or below this level'
+      ? 'Deepest rough estimate: about ' + range(deepest) + ' of water above a road\u2019s lowest dip. Unverified.'
       : 'No assessed road is reached at this level. This does not mean other places are dry.';
   }
   slider.addEventListener('input', update);
@@ -105,7 +122,7 @@
   if (!fcStale) {
     $('pilot-fc').textContent = 'peak ' + peak.stage_mllw_ft.toFixed(1) + ' ft';
     $('pilot-fc-note').textContent = 'around ' + when(peak.time_utc) + '. NWS forecast issued ' + when(fc.issued_at_utc) + '. ' +
-      (peak.roads_reached ? peak.roads_reached + ' assessed road' + (peak.roads_reached === 1 ? '' : 's') + ' could be reached at the peak.'
+      (peak.roads_reached ? peak.roads_reached + ' assessed road' + (peak.roads_reached === 1 ? '' : 's') + ' could be reached at the peak; deepest rough estimate about ' + range(peak.road_estimates[0].water_above_low_point_in) + '.'
                           : 'No assessed road is reached at the peak. This does not mean other places are dry.');
   } else {
     $('pilot-fc').textContent = 'Unavailable';
@@ -146,6 +163,7 @@
       tr.appendChild(el('td', {}, when(h.time_utc)));
       tr.appendChild(el('td', {}, h.stage_mllw_ft.toFixed(1) + ' ft'));
       tr.appendChild(el('td', {}, String(h.roads_reached)));
+      tr.appendChild(el('td', {}, h.roads_reached ? range(h.deepest_estimate_in) : ''));
       ftbody.appendChild(tr);
     });
   } else {
