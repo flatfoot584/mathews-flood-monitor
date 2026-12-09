@@ -96,6 +96,49 @@ class FortTests(unittest.TestCase):
             self.assertIn('Raw NWPS MAE', html)
             self.assertIn('Skill Δ', html)
 
+    def test_cutover_summary_excludes_pre_switch_rows(self):
+        """Issues made under the retired wind add-on must not contaminate current-forecast scores."""
+        def row(issue, pred, nwps, obs, shadow):
+            r = {k: '' for k in verify.FIELDS}
+            r.update(issue_time_utc=issue, valid_time_utc=issue, lead_hours='1', actual_lead_hours='1',
+                     predicted_stage_mllw_ft=str(pred), nwps_raw_stage_ft=str(nwps),
+                     observed_stage_mllw_ft=str(obs), shadow_adjusted_stage_ft=shadow)
+            return r
+        rows = [
+            row('2026-10-01T00:00:00+00:00', 5.0, 4.0, 4.0, ''),      # pre-switch: op err 1.0, nwps err 0
+            row('2026-10-19T00:00:00+00:00', 4.2, 4.2, 4.0, '4.9'),   # post: both err 0.2, high-water hit
+            row('2026-10-19T01:00:00+00:00', 4.5, 4.5, 3.5, '4.9'),   # post: both err 1.0, false alarm
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'archive.csv'
+            with path.open('w', newline='') as stream:
+                w = csv.DictWriter(stream, fieldnames=verify.FIELDS)
+                w.writeheader()
+                w.writerows(rows)
+            res = verify.archive_and_verify(fixture(), [], path, Path(folder) / 'score.json')
+        summary = res['summary']
+        # Cumulative figures are unchanged in meaning: they include the pre-switch row.
+        self.assertAlmostEqual(summary['overall_operational_mae_ft'], (1.0 + 0.2 + 1.0) / 3, places=3)
+        cut = summary['since_raw_nwps_cutover']
+        self.assertEqual(cut['verified_rows'], 2)
+        self.assertEqual(cut['first_issue_utc'], '2026-10-19T00:00:00+00:00')
+        self.assertAlmostEqual(cut['operational_mae_ft'], 0.6)
+        self.assertAlmostEqual(cut['nwps_mae_ft'], 0.6)
+        self.assertEqual(cut['skill_delta_ft'], 0.0)
+        self.assertEqual(cut['high_water_observations'], 1)
+        self.assertEqual(cut['high_water_operational_misses'], 0)
+        self.assertEqual(cut['high_water_operational_false_alarms'], 1)
+
+    def test_cutover_summary_empty_and_rendered(self):
+        self.assertIsNone(verify._cutover_summary([])['operational_mae_ft'])
+        status = fixture()
+        status['live_verification'] = {'results': [], 'summary': {
+            'overall_operational_mae_ft': 0.25, 'overall_nwps_mae_ft': 0.24,
+            'since_raw_nwps_cutover': {'operational_mae_ft': 0.2, 'nwps_mae_ft': 0.2, 'common_rows': 7}}}
+        self.assertIn('Current forecast only', dashboard.resident_ui.monitoring(status))
+        status['live_verification']['summary'].pop('since_raw_nwps_cutover')
+        self.assertNotIn('Current forecast only', dashboard.resident_ui.monitoring(status))
+
     def test_stoplight_panel_colors(self):
         # Green: stage 2.30 ft (Tier 0 - good, no flooding)
         s_green = fixture(2.30, 2.30)

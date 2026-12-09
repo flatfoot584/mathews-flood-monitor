@@ -29,6 +29,53 @@ def _parse_float(val):
         return None
 
 
+CUTOVER_DEFINITION = (
+    "Rows issued after the October 18, 2026 decision that made raw NOAA NWPS the operational "
+    "stage (archive rows carrying shadow_adjusted_stage_ft). Earlier rows include the retired "
+    "wind/hydraulic add-on, so cumulative operational-vs-NWPS scores mix two different forecasts."
+)
+
+
+def _cutover_summary(paired_rows):
+    """Scores for issues made under the current raw-NWPS policy only (additive; never replaces the cumulative summary)."""
+    post = [r for r in paired_rows if r.get('shadow_adjusted_stage_ft') not in ('', None)]
+    common = [
+        r for r in post
+        if _parse_float(r.get('predicted_stage_mllw_ft')) is not None
+        and _parse_float(r.get('nwps_raw_stage_ft')) is not None
+    ]
+    out = {
+        "definition": CUTOVER_DEFINITION,
+        "first_issue_utc": min((r['issue_time_utc'] for r in post), default=None),
+        "verified_rows": len(post),
+        "common_rows": len(common),
+        "operational_mae_ft": None, "nwps_mae_ft": None,
+        "skill_delta_ft": None, "skill_improvement_pct": None,
+        "high_water_observations": 0,
+        "high_water_operational_misses": 0, "high_water_nwps_misses": 0,
+        "high_water_operational_false_alarms": 0, "high_water_nwps_false_alarms": 0,
+    }
+    if not common:
+        return out
+    obs = lambda r: _parse_float(r['observed_stage_mllw_ft'])
+    op = lambda r: _parse_float(r['predicted_stage_mllw_ft'])
+    nw = lambda r: _parse_float(r['nwps_raw_stage_ft'])
+    op_mae = sum(abs(op(r) - obs(r)) for r in common) / len(common)
+    nw_mae = sum(abs(nw(r) - obs(r)) for r in common) / len(common)
+    high = [r for r in common if obs(r) >= HIGH_WATER_THRESHOLD_FT]
+    out.update(
+        operational_mae_ft=round(op_mae, 4), nwps_mae_ft=round(nw_mae, 4),
+        skill_delta_ft=round(nw_mae - op_mae, 4),
+        skill_improvement_pct=round((nw_mae - op_mae) / nw_mae * 100, 1) if nw_mae > 0 else 0.0,
+        high_water_observations=len(high),
+        high_water_operational_misses=sum(op(r) < HIGH_WATER_THRESHOLD_FT for r in high),
+        high_water_nwps_misses=sum(nw(r) < HIGH_WATER_THRESHOLD_FT for r in high),
+        high_water_operational_false_alarms=sum(op(r) >= HIGH_WATER_THRESHOLD_FT and obs(r) < HIGH_WATER_THRESHOLD_FT for r in common),
+        high_water_nwps_false_alarms=sum(nw(r) >= HIGH_WATER_THRESHOLD_FT and obs(r) < HIGH_WATER_THRESHOLD_FT for r in common),
+    )
+    return out
+
+
 def archive_and_verify(status, ware_obs, path='issued_forecast_archive.csv', score_path='models/live_verification.json', hourly_archive_path='archive_hourly_observations.csv'):
     file = Path(path)
     rows = []
@@ -255,6 +302,7 @@ def archive_and_verify(status, ware_obs, path='issued_forecast_archive.csv', sco
             for r in all_nwps_paired
         ),
     }
+    summary["since_raw_nwps_cutover"] = _cutover_summary(all_paired)
     if summary["high_water_observations"] == 0:
         # Say it plainly: with zero verified high-water samples, the high-water
         # skill columns are unvalidated and storm performance is unknown.
