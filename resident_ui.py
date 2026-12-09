@@ -5,6 +5,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from runtime_safety import parse_timestamp, finite_number
+import feedback
 
 EASTERN = ZoneInfo('America/New_York')
 
@@ -68,7 +69,7 @@ def flood_anchor():
 
 def navbar(active,status):
     curr=status.get('current_conditions',{});quality=status['data_quality']
-    pages=[('live','Dashboard','index.html'),('map','Map','index.html#map-section'),('alerts','Alerts','alerts.html'),('guide','Guide','guide.html')]
+    pages=[('live','Dashboard','index.html'),('map','Map','index.html#map-section'),('alerts','Alerts','alerts.html'),('guide','Guide','guide.html'),('explore','Exploring: Gwynn\'s Island <span class="nav-tag">experimental</span>','gwynns_island.html')]
     links=''.join(f'<a href="{url}" {"aria-current=page" if active==key else ""}>{label}</a>' for key,label,url in pages)
     extra=''.join(f'<a href="{key}.html" {"aria-current=page" if active==key else ""}>{label}</a>' for key,label in [('about','About'),('data','Data'),('science','Science')])
     fresh='Fresh data' if quality['state']=='healthy' else 'Data incomplete or stale: last available estimates shown'
@@ -87,7 +88,7 @@ def footer(status):
     timeline=status.get('forecast_hourly_timeline',[])
     stamps=json.dumps({'generated':str(status.get('status_generated_at_utc','')),'observed':str(status.get('current_conditions',{}).get('observation_timestamp_local','')),'forecastSaved':str(status.get('display_forecast_saved_at_utc') or status.get('status_generated_at_utc','')),'forecastEnd':str(timeline[-1].get('timestamp_utc','')) if timeline else '', 'quality':status.get('data_quality',{})}).replace('<','\\u003c')
     return f'''<footer class="community-footer"><div><strong>Independent community research</strong><p>Maintained by Howard Hottinger using NOAA and USGS data. Estimates cover Blackwater and Mobjack Bay Estates, not all of Mathews County. No agency endorsement is implied.</p>
-<a href="about.html">About this project</a> · <a href="https://github.com/flatfoot584/mathews-flood-monitor/issues/new">Report a problem or observed flooding</a> · <a href="science.html">Methods &amp; evidence</a> · <a href="https://github.com/flatfoot584/mathews-flood-monitor/actions/workflows/update_flood_monitor.yml">Pipeline status &amp; failure details</a></div><p>Scheduled updates every 30 minutes, with possible delays. Never enter flooded roads. Follow official warnings and local emergency instructions.</p></footer>
+<a href="about.html">About this project</a> · <a href="{feedback.feedback_url()}">Report a problem or observed flooding</a> · <a href="science.html">Methods &amp; evidence</a> · <a href="https://github.com/flatfoot584/mathews-flood-monitor/actions/workflows/update_flood_monitor.yml">Pipeline status &amp; failure details</a></div><p>Scheduled updates every 30 minutes, with possible delays. Never enter flooded roads. Follow official warnings and local emergency instructions.</p></footer>
 <script id="freshness-times" type="application/json">{stamps}</script><script src="assets/community.js"></script>'''
 
 def official(status=None):

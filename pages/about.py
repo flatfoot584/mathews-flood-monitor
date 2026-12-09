@@ -1,11 +1,14 @@
+
 """About page (about.html). Split out of generate_dashboard.py unchanged (refactor step 1)."""
 
+from feedback import feedback_html
 from pages.common import build_shared_footer, build_shared_navbar, safe_template
 
 @safe_template
 def build_about_html(status):
     navbar_html = build_shared_navbar("about", status)
     footer_html = build_shared_footer(status)
+    feedback_block = feedback_html('bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-sm leading-relaxed')
 
     return f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -221,6 +224,8 @@ def build_about_html(status):
       </p>
       <p class="text-sm"><a class="font-semibold text-sky-800 underline" href="gwynns_island.html">See the exploratory Gwynn's Island page</a></p>
     </section>
+
+    {feedback_block}
 
   </main>
 

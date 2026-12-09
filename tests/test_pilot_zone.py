@@ -186,8 +186,9 @@ class PageTests(unittest.TestCase):
         page = self.render(pilot_zone.build_status(ZONE, series((-1, 1.0)), series((1, 1.0)), 'x', NOW))
         for text in ('EXPLORATORY', 'Not verified. Not an alert. Rough estimates only.', 'not</strong> confirmed dry',
                      'Never drive through floodwater', 'lowest dip only', 'community research project with no warranty',
-                     'Content-Security-Policy', 'noindex'):
+                     'Content-Security-Policy'):
             self.assertIn(text, page)
+        self.assertNotIn('noindex', page)  # intentionally discoverable, with the warnings above
 
     def test_page_data_has_no_modeled_depth_and_says_the_estimate_is_rough(self):
         status = pilot_zone.build_status(ZONE, series((-1, 5.3)), series((1, 5.3)), 'x', NOW)
