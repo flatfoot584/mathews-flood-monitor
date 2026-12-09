@@ -3,6 +3,8 @@
 micro_topography.py — Property Elevation Profile & Compound Pluvial Inundation Engine
 for Mathews County, Virginia Coastal Flood Prediction System.
 
+Site facts (inverts, datum offset, depth coefficients, calibration status) are data: zones/<name>.json.
+
 Implements:
 1. Multi-sector micro-topographical elevation mapping (MLLW and NAVD88)
 2. Compound pluvial (rainfall) + tidal backwater physics
@@ -12,199 +14,142 @@ Implements:
 Author: Antigravity Assistant for Mathews County Flood Prediction Project
 """
 
-import math
+import math  # noqa: F401  (kept: callers may use micro_topography.math)
 from runtime_safety import finite_number
+from zones import default_zone
+
+# Site facts live in zones/blackwater.json (refactor: zone data model, Phase 1). The module-level names
+# below are kept so existing importers and tests keep working; they point at the default zone's data.
+ZONE = default_zone()
 
 # Primary ground-truth observation benchmark coordinates (Daniel Ave, Blackwater, Mathews County, VA)
-BENCHMARK_LAT = 37.420183
-BENCHMARK_LON = -76.406550
-BENCHMARK_LOCATION = "Daniel Ave, Blackwater, Mathews County, VA"
+BENCHMARK_LAT = ZONE.benchmark_lat
+BENCHMARK_LON = ZONE.benchmark_lon
+BENCHMARK_LOCATION = ZONE.benchmark_location
 
-DATUM_OFFSET_NAVD88_MLLW = -1.64  # NAVD88 = MLLW - 1.64 ft
-FLOOD_STAGE_THRESHOLD = 3.99       # ft MLLW (ditch bank full)
+DATUM_OFFSET_NAVD88_MLLW = ZONE.datum_offset_navd88_minus_mllw_ft  # NAVD88 = MLLW - 1.64 ft (Ware River gauge)
+FLOOD_STAGE_THRESHOLD = ZONE.flood_stage_threshold_ft              # ft MLLW (ditch bank full)
 
-COMMUNITY_NAME = "Mobjack Bay Estates & Blackwater Community"
+COMMUNITY_NAME = ZONE.community_name
 
 # Community street network profiles anchored to USGS 3DEP 1-meter LiDAR:
 # Invert elevations indicate the lowest dip where tidal backwater begins accumulating.
-COMMUNITY_STREET_PROFILES = {
-    "Bayshore Avenue": {
-        "invert_mllw_ft": 3.75,
-        "invert_navd88_ft": 2.11,
-        "high_mllw_ft": 4.36,
-        "description": "Southern waterfront roadway. West and east dips flood first."
-    },
-    "Julian Street": {
-        "invert_mllw_ft": 3.78,
-        "invert_navd88_ft": 2.14,
-        "high_mllw_ft": 4.36,
-        "description": "Connects Daniel Ave to Bayshore Ave. Southern culvert dips to 3.78 ft."
-    },
-    "Mobjack Street": {
-        "invert_mllw_ft": 3.82,
-        "invert_navd88_ft": 2.18,
-        "high_mllw_ft": 4.38,
-        "description": "Connects Daniel Ave / River Rd to Bayshore Ave. South end dips near waterfront."
-    },
-    "Daniel Avenue": {
-        "invert_mllw_ft": 4.40,
-        "invert_navd88_ft": 2.76,
-        "ditch_mllw_ft": 3.88,
-        "high_mllw_ft": 4.61,
-        "benchmark_mllw_ft": 4.40,
-        "description": "Central community spine & Observation Benchmark (4.40' MLLW / 2.76' NAVD88). Roadside ditch culvert dips to 3.88' MLLW."
-    },
-    "Allview Street": {
-        "invert_mllw_ft": 4.13,
-        "invert_navd88_ft": 2.49,
-        "high_mllw_ft": 4.25,
-        "description": "Interior western cross street. Shallow puddling begins above 4.13 ft."
-    },
-    "River Road (at Daniel Ave)": {
-        "invert_mllw_ft": 3.59,
-        "invert_navd88_ft": 1.95,
-        "high_mllw_ft": 4.14,
-        "description": "Northern shoreline access road. Critical intersection at Daniel Ave dips ~2 inches lower than Bayshore (3.59' MLLW / 1.95' NAVD88); floods first during high tides."
-    },
-    "River Road (North Ridge)": {
-        "invert_mllw_ft": 4.53,
-        "invert_navd88_ft": 2.89,
-        "high_mllw_ft": 4.65,
-        "description": "River Rd elevated northern ridge (4.53' MLLW / 2.89' NAVD88). Sits high along residential pads; remains passable during moderate tides."
-    },
-    "Hobday Street": {
-        "invert_mllw_ft": 4.22,
-        "invert_navd88_ft": 2.58,
-        "high_mllw_ft": 4.30,
-        "description": "Interior cross street between Daniel Ave and Bayshore Ave."
-    },
-    "New Little Street": {
-        "invert_mllw_ft": 4.23,
-        "invert_navd88_ft": 2.59,
-        "high_mllw_ft": 4.61,
-        "description": "Interior cross street. Rises towards Daniel Ave northern ridge."
-    },
-    "Matthews Street": {
-        "invert_mllw_ft": 3.75,
-        "invert_navd88_ft": 2.11,
-        "high_mllw_ft": 4.60,
-        "description": "North residential access off Daniel Ave. Entrance dips to match Bayshore flood levels (3.75' MLLW / 2.11' NAVD88)."
-    },
-    "Bunny Rabbit Lane": {
-        "invert_mllw_ft": 4.45,
-        "invert_navd88_ft": 2.81,
-        "high_mllw_ft": 4.55,
-        "description": "Western community boundary lane. Elevated ridge terrain."
-    }
-}
+COMMUNITY_STREET_PROFILES = ZONE.streets
 
 # Property elevation sectors anchored to USGS 3DEP 1-meter LiDAR at 37.420183, -76.406550:
 # - Ditch culvert invert: 2.41' NAVD88 (4.05' MLLW)
 # - Main driveway benchmark: 2.76' NAVD88 (4.40' MLLW)
 # - Residence / garage pad: 3.26' NAVD88 (4.90' MLLW)
-SECTOR_PROFILES = {
-    "ditches": {
-        "name": "Bayshore Waterfront Ditch & Shoreline Swales",
-        "invert_mllw_ft": 3.99,
-        "bank_mllw_ft": 4.14,
-        "description": "Low drainage swales and ditch culvert inverts. Floods first at 3.99 ft."
-    },
-    "road_apron": {
-        "name": "Lower Residential Blocks (Allview / Hobday / New Little St South)",
-        "invert_mllw_ft": 4.15,
-        "bank_mllw_ft": 4.39,
-        "description": "Southern residential blocks and lower cross streets (1 to 4 inches puddling)."
-    },
-    "main_driveway": {
-        "name": "Daniel Ave Central Spine & Julian St (Benchmark Route)",
-        "invert_mllw_ft": 4.40,
-        "bank_mllw_ft": 4.79,
-        "description": "Primary community travel route. Passenger cars blocked above 4 inches."
-    },
-    "yard_lawn": {
-        "name": "Upper Residential Grounds & Northern Lots",
-        "invert_mllw_ft": 4.60,
-        "bank_mllw_ft": 4.89,
-        "description": "Open yards and north property interiors. Avoid flooded roads in any vehicle."
-    },
-    "garage_foundation": {
-        "name": "Ridge High Ground Pads & Northern Home Footprints",
-        "invert_mllw_ft": 4.90,
-        "bank_mllw_ft": 99.0,
-        "description": "Elevated building footprint and highest community ground (north of River Road ridge)."
-    }
-}
+SECTOR_PROFILES = ZONE.sectors
 
-def calculate_backwater_restriction(stage_mllw_ft):
+
+def calculate_backwater_restriction(stage_mllw_ft, zone=None):
     """
     Calculate drainage ditch backwater blockage factor (0.0 = full gravity drain, 1.0 = completely blocked).
-    Gravity flow slows as stage passes 3.80 ft, reaching complete restriction at 4.20 ft.
+    Gravity flow slows as stage passes the zone's onset (3.80 ft here), reaching complete restriction at its
+    full-restriction stage (4.20 ft).
     """
+    zone = zone or ZONE
     if stage_mllw_ft is None:
         return 0.0
-    if stage_mllw_ft <= 3.80:
+    if stage_mllw_ft <= zone.backwater_onset_ft:
         return 0.0
-    elif stage_mllw_ft >= 4.20:
+    elif stage_mllw_ft >= zone.backwater_full_ft:
         return 1.0
     else:
-        return (stage_mllw_ft - 3.80) / (4.20 - 3.80)
+        return (stage_mllw_ft - zone.backwater_onset_ft) / (zone.backwater_full_ft - zone.backwater_onset_ft)
 
-def evaluate_compound_inundation(stage_mllw_ft, rain_rolling_6h_in=0.0):
+
+def _sectors_without_depth(zone, status, extra=None):
+    return {key: {**sec, "invert_navd88_ft": round(sec["invert_mllw_ft"] + zone.datum_offset_navd88_minus_mllw_ft, 2),
+                  "depth_in": None, "status": status, "is_submerged": None, **(extra or {})}
+            for key, sec in zone.sectors.items()}
+
+
+def _unavailable_result(zone, rain_rolling_6h_in):
+    return {
+        "community_name": zone.community_name, "stage_mllw_ft": None, "stage_navd88_ft": None,
+        "rainfall_6h_in": rain_rolling_6h_in, "backwater_restriction_pct": None,
+        "tidal_depth_in": None, "pluvial_trapped_depth_in": None, "total_compound_depth_in": None,
+        "vehicle_passability_code": "UNKNOWN", "vehicle_passability_label": "UNKNOWN — DATA UNAVAILABLE",
+        "vehicle_passability_desc": "Water-level data unavailable. Do not infer that roads are dry.",
+        "sectors": _sectors_without_depth(zone, "UNKNOWN"),
+        "streets": {key: {**sec, "name": key, "depth_in": None, "status": "UNKNOWN", "code": "UNKNOWN"}
+                    for key, sec in zone.streets.items()},
+    }
+
+
+def _screening_result(zone, stage_mllw_ft, rain_rolling_6h_in):
+    """Uncalibrated zone: terrain-only 'likely affected' flags, and never a depth."""
+    def flag(invert):
+        return stage_mllw_ft >= invert
+    return {
+        "community_name": zone.community_name, "calibration_status": zone.calibration_status,
+        "stage_mllw_ft": round(stage_mllw_ft, 2),
+        "stage_navd88_ft": round(stage_mllw_ft + zone.datum_offset_navd88_minus_mllw_ft, 2),
+        "rainfall_6h_in": round(float(rain_rolling_6h_in or 0.0), 2), "backwater_restriction_pct": None,
+        "tidal_depth_in": None, "pluvial_trapped_depth_in": None, "total_compound_depth_in": None,
+        "vehicle_passability_code": "SCREENING", "vehicle_passability_label": "TERRAIN SCREENING ONLY — NO DEPTH ESTIMATE",
+        "vehicle_passability_desc": "This area has not been calibrated against observed flooding. Streets marked likely affected "
+                                    "may have water; depth is not estimated. Do not infer that unmarked roads are dry.",
+        "sectors": _sectors_without_depth(zone, "SCREENING", None),
+        "streets": {name: {**info, "name": name, "depth_in": None, "code": "SCREENING",
+                           "status": "LIKELY AFFECTED" if flag(info["invert_mllw_ft"]) else "SCREENING — NOT CALIBRATED",
+                           "likely_affected": flag(info["invert_mllw_ft"])}
+                    for name, info in zone.streets.items()},
+    }
+
+
+def evaluate_compound_inundation(stage_mllw_ft, rain_rolling_6h_in=0.0, zone=None):
     """
     Compute compound tidal + pluvial inundation and evaluate each property sector.
-    
+
     Args:
         stage_mllw_ft: Ware River gauge stage in feet MLLW
         rain_rolling_6h_in: Cumulative 6-hour rainfall in inches
-        
+        zone: zones.Zone to evaluate (default: the Blackwater zone)
+
     Returns:
         Structured dict with total flood depth, compound pluvial addition,
         sector-specific status, and vehicular accessibility matrix.
     """
+    zone = zone or ZONE
     if not finite_number(stage_mllw_ft):
-        return {
-            "community_name": COMMUNITY_NAME, "stage_mllw_ft": None, "stage_navd88_ft": None,
-            "rainfall_6h_in": rain_rolling_6h_in, "backwater_restriction_pct": None,
-            "tidal_depth_in": None, "pluvial_trapped_depth_in": None, "total_compound_depth_in": None,
-            "vehicle_passability_code": "UNKNOWN", "vehicle_passability_label": "UNKNOWN — DATA UNAVAILABLE",
-            "vehicle_passability_desc": "Water-level data unavailable. Do not infer that roads are dry.",
-            "sectors": {key: {**sec, "invert_navd88_ft": round(sec["invert_mllw_ft"] + DATUM_OFFSET_NAVD88_MLLW, 2),
-                              "depth_in": None, "status": "UNKNOWN", "is_submerged": None}
-                        for key, sec in SECTOR_PROFILES.items()},
-            "streets": {key: {**sec, "name": key, "depth_in": None, "status": "UNKNOWN", "code": "UNKNOWN"}
-                        for key, sec in COMMUNITY_STREET_PROFILES.items()},
-        }
+        return _unavailable_result(zone, rain_rolling_6h_in)
+    if not zone.calibrated:
+        return _screening_result(zone, stage_mllw_ft, rain_rolling_6h_in)
 
     # 1. Base tidal flood depth on property reference marker
     # Regression: depth = 10.95 * stage - 43.69
-    if stage_mllw_ft >= FLOOD_STAGE_THRESHOLD:
-        tidal_depth_in = round(10.95 * stage_mllw_ft - 43.69, 2)
+    if stage_mllw_ft >= zone.flood_stage_threshold_ft:
+        tidal_depth_in = round(zone.benchmark_slope_in_per_ft * stage_mllw_ft + zone.benchmark_intercept_in, 2)
     else:
         tidal_depth_in = 0.0
 
     # 2. Compound pluvial backwater trapped depth
-    backwater_factor = calculate_backwater_restriction(stage_mllw_ft)
+    backwater_factor = calculate_backwater_restriction(stage_mllw_ft, zone)
     # Rainfall trapped on flat ground with 1.4x micro-swale concentration
-    pluvial_trapped_in = round(float(rain_rolling_6h_in or 0.0) * backwater_factor * 1.4, 2)
+    pluvial_trapped_in = round(float(rain_rolling_6h_in or 0.0) * backwater_factor * zone.pluvial_concentration, 2)
     total_depth_in = round(max(0.0, tidal_depth_in + pluvial_trapped_in), 2)
 
     # 3. Micro-topography sectors
     sector_results = {}
-    for key, sec in SECTOR_PROFILES.items():
+    for key, sec in zone.sectors.items():
         inv = sec["invert_mllw_ft"]
-        inv_navd = round(inv + DATUM_OFFSET_NAVD88_MLLW, 2)
-        
+        inv_navd = round(inv + zone.datum_offset_navd88_minus_mllw_ft, 2)
+        ponding_status = zone.sector_behavior[key]["pluvial_ponding_status"]
+
         if stage_mllw_ft < inv:
-            if pluvial_trapped_in > 0 and key in ("ditches", "road_apron"):
+            if pluvial_trapped_in > 0 and ponding_status is not None:
                 sec_depth = pluvial_trapped_in
-                status = "DITCH FULL (RAIN BACKED UP)" if key == "ditches" else "PUDDLING"
+                status = ponding_status
             else:
                 sec_depth = 0.0
                 status = "No tidal flooding estimated"
         else:
             rise_ft = stage_mllw_ft - inv
             # Stage rise converted to ground depth inches (~11.0 to 11.5 in per ft rise)
-            base_in = rise_ft * 11.2
+            base_in = rise_ft * zone.surface_depth_slope_in_per_ft
             sec_depth = round(base_in + pluvial_trapped_in, 1)
             status = "SUBMERGED"
 
@@ -218,20 +163,21 @@ def evaluate_compound_inundation(stage_mllw_ft, rain_rolling_6h_in=0.0):
         }
 
     # 4. Community street network assessment
+    yellow_below, orange_below = zone.yellow_below_in, zone.orange_below_in
     street_results = {}
-    for st_name, st_info in COMMUNITY_STREET_PROFILES.items():
+    for st_name, st_info in zone.streets.items():
         st_inv = st_info["invert_mllw_ft"]
         if stage_mllw_ft < st_inv:
             st_depth = pluvial_trapped_in
             st_status = "No tidal flooding estimated" if st_depth == 0 else f"Rain Ponding ({st_depth}\")"
-            st_code = "GREEN" if st_depth == 0 else "YELLOW" if st_depth < 3.5 else "ORANGE" if st_depth < 7.5 else "RED"
+            st_code = "GREEN" if st_depth == 0 else "YELLOW" if st_depth < yellow_below else "ORANGE" if st_depth < orange_below else "RED"
         else:
             st_rise = stage_mllw_ft - st_inv
-            st_depth = round(st_rise * 11.2 + pluvial_trapped_in, 1)
-            if st_depth < 3.5:
+            st_depth = round(st_rise * zone.surface_depth_slope_in_per_ft + pluvial_trapped_in, 1)
+            if st_depth < yellow_below:
                 st_status = f"Puddles & Ditch Full ({st_depth}\")"
                 st_code = "YELLOW"
-            elif st_depth < 7.5:
+            elif st_depth < orange_below:
                 st_status = f"Flooding estimated ({st_depth}\")"
                 st_code = "ORANGE"
             else:
@@ -247,21 +193,18 @@ def evaluate_compound_inundation(stage_mllw_ft, rain_rolling_6h_in=0.0):
             "description": st_info["description"]
         }
 
-    # 5. Vehicle passability assessment
-    driveway_depth = sector_results["main_driveway"]["depth_in"]
-    road_depth = sector_results["road_apron"]["depth_in"]
-    
-    route_depth = max(driveway_depth, road_depth,
-                      *(st["depth_in"] for st in street_results.values()))
+    # 5. Vehicle passability assessment: the deepest water on any access route (route sectors + streets)
+    route_depths = [sector_results[key]["depth_in"] for key in zone.route_sector_keys]
+    route_depth = max(*route_depths, *(st["depth_in"] for st in street_results.values()))
     if route_depth == 0.0:
         passability_code = "GREEN"
         passability_label = "NO INUNDATION ESTIMATED"
         passability_desc = "No modeled standing water on community streets or driveway. Check actual conditions before travel."
-    elif route_depth < 3.5:
+    elif route_depth < yellow_below:
         passability_code = "YELLOW"
         passability_label = "LOW-SPOT FLOODING ESTIMATED"
         passability_desc = "Standing water on an access route. Avoid flooded roads; depth and road condition may differ from estimates."
-    elif route_depth < 7.5:
+    elif route_depth < orange_below:
         passability_code = "ORANGE"
         passability_label = "FLOODED ACCESS ROUTES — DO NOT DRIVE"
         passability_desc = "Access routes have modeled flooding. Do not drive into standing water. Move vehicles before flooding begins."
@@ -271,9 +214,9 @@ def evaluate_compound_inundation(stage_mllw_ft, rain_rolling_6h_in=0.0):
         passability_desc = "Deep modeled water on an access route. Do not enter flooded roads, regardless of vehicle clearance."
 
     return {
-        "community_name": COMMUNITY_NAME,
+        "community_name": zone.community_name,
         "stage_mllw_ft": round(stage_mllw_ft, 2),
-        "stage_navd88_ft": round(stage_mllw_ft + DATUM_OFFSET_NAVD88_MLLW, 2),
+        "stage_navd88_ft": round(stage_mllw_ft + zone.datum_offset_navd88_minus_mllw_ft, 2),
         "rainfall_6h_in": round(float(rain_rolling_6h_in or 0.0), 2),
         "backwater_restriction_pct": round(backwater_factor * 100, 1),
         "tidal_depth_in": tidal_depth_in,
