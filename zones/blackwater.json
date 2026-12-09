@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "zone_id": "blackwater-mobjack-bay-estates",
+ "community_name": "Mobjack Bay Estates & Blackwater Community",
+ "description": "Mobjack Bay Estates & Blackwater Community, Mathews County, VA. The only zone with ground truth.",
+ "calibration": {
+  "status": "calibrated",
+  "evidence": {
+   "as_of": "2026-12-09",
+   "ground_truth": "continuous observer log, one location (Daniel Ave benchmark)",
+   "depth_observations": 192,
+   "independent_events": 40,
+   "period": "2021-05 to 2026-11-26",
+   "observed_stage_range_mllw_ft": [
+    3.4,
+    7.35
+   ],
+   "validation": "in-sample regression at the benchmark only; street and sector depths are LiDAR-derived and not individually validated; only 15 observations above 5.0 ft MLLW, 1 above 6.0 ft"
+  }
+ },
+ "benchmark": {
+  "lat": 37.420183,
+  "lon": -76.40655,
+  "location": "Daniel Ave, Blackwater, Mathews County, VA"
+ },
+ "water_reference": {
+  "gauge": "WRVV2 / USGS 01670180 (Ware River near Schley, VA)",
+  "datum_offset_navd88_minus_mllw_ft": -1.64,
+  "note": "NAVD88 = MLLW - 1.64 ft. Specific to the Ware River gauge; do not reuse for other stations (Fort Monroe is -1.70)."
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1-meter LiDAR",
+  "vertical_datum": "NAVD88",
+  "note": "Inverts are the lowest dip where tidal backwater begins accumulating."
+ },
+ "model": {
+  "flood_stage_threshold_ft": 3.99,
+  "benchmark_depth_regression": {
+   "slope_in_per_ft": 10.95,
+   "intercept_in": -43.69
+  },
+  "surface_depth_slope_in_per_ft": 11.2,
+  "backwater": {
+   "onset_ft": 3.8,
+   "full_ft": 4.2,
+   "pluvial_concentration": 1.4
+  },
+  "passability_depth_in": {
+   "yellow_below": 3.5,
+   "orange_below": 7.5
+  }
+ },
+ "sectors": {
+  "ditches": {
+   "name": "Bayshore Waterfront Ditch & Shoreline Swales",
+   "invert_mllw_ft": 3.99,
+   "bank_mllw_ft": 4.14,
+   "description": "Low drainage swales and ditch culvert inverts. Floods first at 3.99 ft."
+  },
+  "road_apron": {
+   "name": "Lower Residential Blocks (Allview / Hobday / New Little St South)",
+   "invert_mllw_ft": 4.15,
+   "bank_mllw_ft": 4.39,
+   "description": "Southern residential blocks and lower cross streets (1 to 4 inches puddling)."
+  },
+  "main_driveway": {
+   "name": "Daniel Ave Central Spine & Julian St (Benchmark Route)",
+   "invert_mllw_ft": 4.4,
+   "bank_mllw_ft": 4.79,
+   "description": "Primary community travel route. Passenger cars blocked above 4 inches."
+  },
+  "yard_lawn": {
+   "name": "Upper Residential Grounds & Northern Lots",
+   "invert_mllw_ft": 4.6,
+   "bank_mllw_ft": 4.89,
+   "description": "Open yards and north property interiors. Avoid flooded roads in any vehicle."
+  },
+  "garage_foundation": {
+   "name": "Ridge High Ground Pads & Northern Home Footprints",
+   "invert_mllw_ft": 4.9,
+   "bank_mllw_ft": 99.0,
+   "description": "Elevated building footprint and highest community ground (north of River Road ridge)."
+  }
+ },
+ "sector_behavior": {
+  "ditches": {
+   "pluvial_ponding_status": "DITCH FULL (RAIN BACKED UP)",
+   "route": false
+  },
+  "road_apron": {
+   "pluvial_ponding_status": "PUDDLING",
+   "route": true
+  },
+  "main_driveway": {
+   "pluvial_ponding_status": null,
+   "route": true
+  },
+  "yard_lawn": {
+   "pluvial_ponding_status": null,
+   "route": false
+  },
+  "garage_foundation": {
+   "pluvial_ponding_status": null,
+   "route": false
+  }
+ },
+ "streets": {
+  "Bayshore Avenue": {
+   "invert_mllw_ft": 3.75,
+   "invert_navd88_ft": 2.11,
+   "high_mllw_ft": 4.36,
+   "description": "Southern waterfront roadway. West and east dips flood first."
+  },
+  "Julian Street": {
+   "invert_mllw_ft": 3.78,
+   "invert_navd88_ft": 2.14,
+   "high_mllw_ft": 4.36,
+   "description": "Connects Daniel Ave to Bayshore Ave. Southern culvert dips to 3.78 ft."
+  },
+  "Mobjack Street": {
+   "invert_mllw_ft": 3.82,
+   "invert_navd88_ft": 2.18,
+   "high_mllw_ft": 4.38,
+   "description": "Connects Daniel Ave / River Rd to Bayshore Ave. South end dips near waterfront."
+  },
+  "Daniel Avenue": {
+   "invert_mllw_ft": 4.4,
+   "invert_navd88_ft": 2.76,
+   "ditch_mllw_ft": 3.88,
+   "high_mllw_ft": 4.61,
+   "benchmark_mllw_ft": 4.4,
+   "description": "Central community spine & Observation Benchmark (4.40' MLLW / 2.76' NAVD88). Roadside ditch culvert dips to 3.88' MLLW."
+  },
+  "Allview Street": {
+   "invert_mllw_ft": 4.13,
+   "invert_navd88_ft": 2.49,
+   "high_mllw_ft": 4.25,
+   "description": "Interior western cross street. Shallow puddling begins above 4.13 ft."
+  },
+  "River Road (at Daniel Ave)": {
+   "invert_mllw_ft": 3.59,
+   "invert_navd88_ft": 1.95,
+   "high_mllw_ft": 4.14,
+   "description": "Northern shoreline access road. Critical intersection at Daniel Ave dips ~2 inches lower than Bayshore (3.59' MLLW / 1.95' NAVD88); floods first during high tides."
+  },
+  "River Road (North Ridge)": {
+   "invert_mllw_ft": 4.53,
+   "invert_navd88_ft": 2.89,
+   "high_mllw_ft": 4.65,
+   "description": "River Rd elevated northern ridge (4.53' MLLW / 2.89' NAVD88). Sits high along residential pads; remains passable during moderate tides."
+  },
+  "Hobday Street": {
+   "invert_mllw_ft": 4.22,
+   "invert_navd88_ft": 2.58,
+   "high_mllw_ft": 4.3,
+   "description": "Interior cross street between Daniel Ave and Bayshore Ave."
+  },
+  "New Little Street": {
+   "invert_mllw_ft": 4.23,
+   "invert_navd88_ft": 2.59,
+   "high_mllw_ft": 4.61,
+   "description": "Interior cross street. Rises towards Daniel Ave northern ridge."
+  },
+  "Matthews Street": {
+   "invert_mllw_ft": 3.75,
+   "invert_navd88_ft": 2.11,
+   "high_mllw_ft": 4.6,
+   "description": "North residential access off Daniel Ave. Entrance dips to match Bayshore flood levels (3.75' MLLW / 2.11' NAVD88)."
+  },
+  "Bunny Rabbit Lane": {
+   "invert_mllw_ft": 4.45,
+   "invert_navd88_ft": 2.81,
+   "high_mllw_ft": 4.55,
+   "description": "Western community boundary lane. Elevated ridge terrain."
+  }
+ }
+}

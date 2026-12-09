@@ -2,14 +2,18 @@
 from runtime_safety import UNKNOWN_TIER
 from zoneinfo import ZoneInfo
 from runtime_safety import finite_number
+from zones import default_zone
 
 
+
+# Site coefficients come from the zone file (zones/blackwater.json): one source of truth, shared with micro_topography.
+_ZONE = default_zone()
 
 EASTERN_TZ = ZoneInfo("America/New_York")
-FLOOD_STAGE_THRESHOLD = 3.99  # ft (approx 4.0 ft)
-STAGE_TO_DEPTH_SLOPE = 10.95  # inches per foot rise
-STAGE_TO_DEPTH_INTERCEPT = -43.69
-DATUM_OFFSET_NAVD88_MLLW = -1.64  # NAVD88 = MLLW - 1.64 ft
+FLOOD_STAGE_THRESHOLD = _ZONE.flood_stage_threshold_ft  # ft (approx 4.0 ft)
+STAGE_TO_DEPTH_SLOPE = _ZONE.benchmark_slope_in_per_ft  # inches per foot rise
+STAGE_TO_DEPTH_INTERCEPT = _ZONE.benchmark_intercept_in
+DATUM_OFFSET_NAVD88_MLLW = _ZONE.datum_offset_navd88_minus_mllw_ft  # NAVD88 = MLLW - 1.64 ft (Ware River gauge)
 COMPASS_DIRS = {
     'N': 0.0, 'NNE': 22.5, 'NE': 45.0, 'ENE': 67.5,
     'E': 90.0, 'ESE': 112.5, 'SE': 135.0, 'SSE': 157.5,

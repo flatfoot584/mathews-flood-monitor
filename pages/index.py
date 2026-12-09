@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import resident_ui
 from runtime_safety import finite_number
+from zones import default_zone
 from pages.common import TIER_STYLES, build_shared_footer, build_shared_navbar, display_value, safe_template
 
 # The page script lives in pages/js/index.js so it can be linted (node --check) and read on its
@@ -44,7 +45,7 @@ def build_index_html(status, obs_rows, fcst_rows):
         st_depth = st_info.get("depth_in", 0.0)
         st_code = st_info.get("code", "GREEN")
         st_inv_mllw = st_info.get("invert_mllw_ft", 4.0)
-        st_inv_navd = st_info.get("invert_navd88_ft", round(st_inv_mllw - 1.64, 2))
+        st_inv_navd = st_info.get("invert_navd88_ft", round(st_inv_mllw + default_zone().datum_offset_navd88_minus_mllw_ft, 2))
         
         badge_cls = "bg-emerald-50 text-emerald-800 border-emerald-200" if st_code == "GREEN" else \
                     "bg-amber-50 text-amber-800 border-amber-200" if st_code == "YELLOW" else \
