@@ -69,7 +69,10 @@ def run_replay():
         os.chdir(work)
         try:
             with contextlib.ExitStack() as stack:
-                stack.enter_context(patch.dict(os.environ, {'FLOOD_CACHE_DIR': str(cache)}))
+                # Pin every environment input the ingest path reads, so the replay is identical whether it
+                # runs locally, in tests.yml, or inside the update workflow (which sets NTFY_ALERTS_ENABLED).
+                stack.enter_context(patch.dict(os.environ, {'FLOOD_CACHE_DIR': str(cache),
+                                                            'NTFY_ALERTS_ENABLED': 'false'}))
                 for module in _clock_modules():
                     stack.enter_context(patch.object(module, 'datetime', clock))
                 stack.enter_context(patch('urllib.request.urlopen', _no_network))
