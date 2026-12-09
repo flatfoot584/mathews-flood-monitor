@@ -15,6 +15,7 @@ PUBLIC_FILES = (
     'assets/community.css', 'assets/community.js', 'assets/icon.svg',
     'manifest.webmanifest', 'service-worker.js', 'issued_forecast_archive.csv',
     'models/fort_monroe_evaluation.json', 'models/live_verification.json',
+    'gwynns_island.html', 'pilot_gwynns_island.json', 'pilot_forecast_archive.csv', 'assets/gwynns-island-terrain.png',
 )
 
 

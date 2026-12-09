@@ -32,6 +32,7 @@ from pages.about import build_about_html
 from pages.guide import build_guide_html
 from pages.data import build_data_html
 from pages.science import build_science_html
+from pages.pilot import build_pilot_html
 
 
 def load_data(status_json_path, obs_csv_path, fcst_csv_path, ground_truth_path):
@@ -115,6 +116,22 @@ def main():
     with open("science.html", "w", encoding="utf-8") as f:
         f.write(science_html)
     print("[+] Generated: science.html (Scientific Methodology, Empirical Benchmarks & Changelog)")
+
+    # 7. Exploratory Gwynn's Island screening page. Optional input: without pilot data the page says "unavailable".
+    pilot = None
+    pilot_path = "pilot_gwynns_island.json"
+    if os.path.exists(pilot_path):
+        try:
+            with open(pilot_path, "r", encoding="utf-8") as f:
+                pilot = json.load(f)
+        except (OSError, ValueError):
+            pilot = None
+    geometry_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zones", "gwynns-island.geometry.json")
+    with open(geometry_path, "r", encoding="utf-8") as f:
+        pilot_geometry = json.load(f)
+    with open("gwynns_island.html", "w", encoding="utf-8") as f:
+        f.write(build_pilot_html(pilot, pilot_geometry))
+    print("[+] Generated: gwynns_island.html (exploratory screening pilot)")
 
 if __name__ == "__main__":
     main()
