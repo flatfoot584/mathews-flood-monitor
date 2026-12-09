@@ -7,8 +7,9 @@ Every pipeline run (no private data needed):
 On demand, locally only (reads the private ground_truth_observations.csv):
   python3 refresh_scientific_evidence.py --from-ground-truth
   * dataset_characteristics counts/distributions
-  * stage2_inundation r2/MAE/RMSE for the published formula, plus
-    leave-one-year-out cross-validated MAE
+  * stage2_inundation: the published formula comes from the zone file (zones/blackwater.json). Headline
+    r2/MAE/RMSE are leave-one-EVENT-out (each event of consecutive observation dates is predicted by a model
+    whose onset was refit without it); in-sample scores and leave-one-year-out CV are kept as secondary figures
 Raw observer records are never published; only aggregates are written.
 """
 import csv
@@ -20,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from runtime_safety import atomic_write_json
+from zones import default_zone
 
 EVIDENCE = Path('models/scientific_evidence.json')
 LIVE = Path('models/live_verification.json')
@@ -63,6 +65,50 @@ def _fit_hinge(pts):
     return best[1], best[2]
 
 
+EVENT_GAP_DAYS = 2        # observation dates this close together belong to one event
+HIGH_END_STAGE_FT = 5.0
+
+
+def _events(pts):
+    """Group (stage, depth, date) points into events: consecutive observation dates <= EVENT_GAP_DAYS apart."""
+    from datetime import date
+    ordered = sorted(pts, key=lambda p: p[2])
+    events, current, last = [], [], None
+    for p in ordered:
+        day = date.fromisoformat(p[2])
+        if last is not None and (day - last).days > EVENT_GAP_DAYS:
+            events.append(current)
+            current = []
+        current.append(p)
+        last = day
+    if current:
+        events.append(current)
+    return events
+
+
+def _fit_onset(points, slope):
+    """Physical model: depth = slope * (stage - onset). L1-optimal onset for a fixed slope = median(stage - depth/slope)."""
+    flooded = [s - d / slope for s, d, _ in points if d > 0]
+    return st.median(flooded) if flooded else None
+
+
+def _predict(stage, slope, onset, gate):
+    return max(0.0, slope * (stage - onset)) if stage >= gate else 0.0
+
+
+def leave_one_event_out(pts, slope, gate, min_flooded_train=30):
+    """Held-out predictions: every event is predicted by a model fit without it."""
+    results = []
+    events = _events(pts)
+    for i, held in enumerate(events):
+        train = [p for j, e in enumerate(events) if j != i for p in e]
+        if sum(1 for p in train if p[1] > 0) < min_flooded_train:
+            continue
+        onset = _fit_onset(train, slope)
+        results += [(s, d, _predict(s, slope, onset, gate), i) for s, d, _ in held]
+    return results, len(events)
+
+
 def refresh_ground_truth(evidence):
     rows = list(csv.DictReader(GROUND_TRUTH.open(encoding='utf-8')))
     pts = [(float(r['ware_river_stage_ft']), float(r['flood_depth_in']), r['date'])
@@ -86,18 +132,55 @@ def refresh_ground_truth(evidence):
     dates = sorted(p[2] for p in pts)
     ds['observation_date_range'] = [dates[0], dates[-1]]
 
+    zone = default_zone()
+    slope, intercept = zone.benchmark_slope_in_per_ft, zone.benchmark_intercept_in
+    gate = zone.flood_stage_threshold_ft
+    onset = -intercept / slope
     s2 = evidence.setdefault('model_performance', {}).setdefault('stage2_inundation', {})
-    slope = s2.get('slope_in_per_ft', 10.95)
-    # Published formula: depth = max(0, slope * stage - intercept); intercept from tipping point.
-    thr = s2.get('tipping_point_threshold_mllw_ft', 3.99)
-    pred = [max(0.0, slope * (s - thr)) for s in stages]
+    pred = [max(0.0, slope * s + intercept) if s >= gate else 0.0 for s in stages]
     resid = [p - d for p, d in zip(pred, depths)]
     mean_d = st.mean(depths)
+    mae_in_sample = round(st.mean(abs(r) for r in resid), 2)
+    rmse_in_sample = round(math.sqrt(st.mean(r * r for r in resid)), 2)
+    r2_in_sample = round(1 - sum(r * r for r in resid) / sum((d - mean_d) ** 2 for d in depths), 4)
+
+    held, n_events = leave_one_event_out(pts, slope, gate)
+    h_err = [p - d for _, d, p, _ in held]
+    h_mean = st.mean(d for _, d, _, _ in held)
+    high = [(s, d, p) for s, d, p, _ in held if s >= HIGH_END_STAGE_FT]
+    fl = [(s, d, p) for s, d, p, _ in held if d > 0]
+    by_event = {}
+    for s, d, p, i in held:
+        if i not in by_event or d > by_event[i][1]:
+            by_event[i] = (s, d, p)
+    peaks = sorted(by_event.values(), key=lambda x: -x[1])[:6]
     s2.update({
+        'model_type': 'Physical threshold inundation model (12 in/ft rise above a fitted local onset)',
+        'formula': f'Depth (in) = max(0.0, {slope:g} * Stage_ft - {abs(intercept):g})',
+        'slope_in_per_ft': slope,
+        'slope_in_per_tenth_ft': round(slope / 10, 3),
+        'intercept_in': intercept,
+        'tipping_point_threshold_mllw_ft': round(onset, 2),
+        'tipping_point_threshold_navd88_ft': round(onset + zone.datum_offset_navd88_minus_mllw_ft, 2),
+        'flood_stage_gate_mllw_ft': gate,
         'evaluation_samples': len(pts),
-        'mae_inches': round(st.mean(abs(r) for r in resid), 2),
-        'rmse_inches': round(math.sqrt(st.mean(r * r for r in resid)), 2),
-        'r2_in_sample': round(1 - sum(r * r for r in resid) / sum((d - mean_d) ** 2 for d in depths), 4),
+        'validation_method': 'leave-one-event-out',
+        'validation_events': n_events,
+        'validation_observations': len(held),
+        'r2': round(1 - sum(e * e for e in h_err) / sum((d - h_mean) ** 2 for _, d, _, _ in held), 4),
+        'mae_inches': round(st.mean(abs(e) for e in h_err), 2),
+        'rmse_inches': round(math.sqrt(st.mean(e * e for e in h_err)), 2),
+        'bias_inches': round(st.mean(h_err), 2),
+        'flooded_subset_mae_inches': round(st.mean(abs(p - d) for _, d, p in fl), 2),
+        'flooded_subset_rmse_inches': round(math.sqrt(st.mean((p - d) ** 2 for _, d, p in fl)), 2),
+        'high_end_stage_ft': HIGH_END_STAGE_FT,
+        'high_end_observations': len(high),
+        'high_end_mae_inches': round(st.mean(abs(p - d) for _, d, p in high), 2) if high else None,
+        'high_end_bias_inches': round(st.mean(p - d for _, d, p in high), 2) if high else None,
+        'largest_events_held_out': [{'stage_ft': s_, 'observed_in': d_, 'predicted_in': round(p_, 1)} for s_, d_, p_ in peaks],
+        'r2_in_sample': r2_in_sample,
+        'mae_in_sample_inches': mae_in_sample,
+        'rmse_in_sample_inches': rmse_in_sample,
     })
     cv = []
     for year in sorted({p[2][:4] for p in pts}):
@@ -110,8 +193,10 @@ def refresh_ground_truth(evidence):
                    'mae_in': round(st.mean(abs(max(0.0, m * (s - t)) - d) for s, d, _ in test), 2),
                    'fitted_slope_in_per_ft': round(m, 2), 'fitted_threshold_ft': round(t, 2)})
     s2['leave_one_year_out_cv'] = cv
-    s2['note'] = ('Published formula scored in-sample. Cross-validation refits a through-threshold '
-                  'hinge model with one year held out. Observations cover flood-likely periods only.')
+    s2['note'] = ('Headline scores are leave-one-event-out at a single benchmark location: each event (observation dates '
+                  'within 2 days) is predicted by a model whose onset was refit without it. In-sample scores are kept for '
+                  'comparison and are not a validation. Streets and sectors other than the benchmark have no independent '
+                  'depth validation. Observations cover flood-likely periods only and are thin above 5 ft.')
 
 
 def refresh(from_ground_truth=False, now=None):

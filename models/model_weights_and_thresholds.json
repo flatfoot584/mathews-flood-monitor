@@ -71,11 +71,12 @@
   },
   "stage2_inundation_model": {
     "flood_stage_threshold_ft": 3.99,
-    "slope_in_per_ft": 10.95,
-    "intercept_in": -43.69,
-    "formula": "flood_depth_in = max(0.0, 10.95 * stage_ft - 43.69)",
-    "ground_truth_r2": 0.8511,
-    "ground_truth_mae_in": 1.25
+    "slope_in_per_ft": 12.0,
+    "intercept_in": -48.52,
+    "formula": "flood_depth_in = max(0.0, 12.0 * stage_ft - 48.52)",
+    "ground_truth_r2": 0.9019,
+    "ground_truth_mae_in": 1.04,
+    "scoring": "in-sample on the benchmark record; the validation figures are leave-one-event-out, see models/scientific_evidence.json model_performance.stage2_inundation"
   },
   "uncertainty_envelope": {
     "method": "quantile_regression_lgbm",
