@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import ingest_replay
@@ -47,6 +48,13 @@ class IngestSnapshotTests(unittest.TestCase):
         for name in sorted(expected):
             self.assertEqual(actual[name], expected[name],
                              f'{name} changed on Python {version}; dump with INGEST_SNAPSHOT_DUMP=<dir> and diff')
+
+    def test_ambient_workflow_environment_does_not_leak_into_the_replay(self):
+        """The update workflow sets NTFY_ALERTS_ENABLED=true; the replay must not depend on it."""
+        with unittest.mock.patch.dict(os.environ, {'NTFY_ALERTS_ENABLED': 'true'}), \
+                contextlib.redirect_stderr(io.StringIO()):
+            outputs = ingest_replay.run_replay()
+        self.assertIs(json.loads(outputs['latest_status.json'])['alerting_enabled'], False)
 
     def test_replay_exercises_real_data(self):
         with contextlib.redirect_stderr(io.StringIO()):
