@@ -129,34 +129,11 @@
     $('pilot-fc-note').textContent = 'No current forecast for this gauge. Do not assume conditions will stay calm.';
   }
 
-  // ---- forecast chart ----
-  var chart = $('pilot-chart');
+  // ---- forecast chart (Chart.js, loaded from assets/chart.umd.min.js) ----
+  function clock(ms, withDay) {
+    return new Date(ms).toLocaleString('en-US', withDay ? { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric' } : { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  }
   if (!fcStale) {
-    var W = 640, H = 170, L = 38, R = 8, T = 10, B = 24;
-    var top = Math.max(4.2, Math.ceil(peak.stage_mllw_ft + 0.3));
-    var t0 = new Date(hours[0].time_utc).getTime(), t1 = new Date(hours[hours.length - 1].time_utc).getTime();
-    var x = function (t) { return L + (t - t0) / Math.max(1, t1 - t0) * (W - L - R); };
-    var y = function (v) { return T + (1 - v / top) * (H - T - B); };
-    chart.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var names = [['action', '#a16207'], ['minor', '#c2410c'], ['moderate', '#b91c1c'], ['major', '#7f1d1d']];
-    names.forEach(function (n) {
-      var v = P.thresholds_mllw_ft[n[0]];
-      if (v > top) return;
-      chart.appendChild(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: n[1], 'stroke-dasharray': '4 3', 'stroke-width': 1 }, undefined, true));
-      chart.appendChild(el('text', { x: L - 4, y: y(v) + 3, 'text-anchor': 'end', 'font-size': 9, fill: n[1] }, v.toFixed(1), true));
-    });
-    chart.appendChild(el('text', { x: L - 4, y: y(0) + 3, 'text-anchor': 'end', 'font-size': 9, fill: '#475569' }, '0', true));
-    chart.appendChild(el('line', { x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: '#94a3b8', 'stroke-width': 1 }, undefined, true));
-    chart.appendChild(poly(hours.map(function (h) { return [x(new Date(h.time_utc).getTime()).toFixed(1), y(h.stage_mllw_ft).toFixed(1)]; }),
-      { stroke: '#1d5f94', 'stroke-width': 2 }));
-    if (obs.available && !obsStale) {
-      var ot = new Date(obs.time_utc).getTime();
-      if (ot >= t0 && ot <= t1) chart.appendChild(el('circle', { cx: x(ot), cy: y(obs.stage_mllw_ft), r: 3.5, fill: '#0f172a' }, undefined, true));
-    }
-    [0, Math.floor(hours.length / 2), hours.length - 1].forEach(function (i) {
-      chart.appendChild(el('text', { x: x(new Date(hours[i].time_utc).getTime()), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === hours.length - 1 ? 'end' : 'middle', 'font-size': 9, fill: '#475569' },
-        new Date(hours[i].time_utc).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric' }), true));
-    });
     var ftbody = document.querySelector('#pilot-hours tbody');
     hours.forEach(function (h) {
       var tr = el('tr');
@@ -166,6 +143,66 @@
       tr.appendChild(el('td', {}, h.roads_reached ? range(h.deepest_estimate_in) : ''));
       ftbody.appendChild(tr);
     });
+    if (typeof Chart === 'undefined') {
+      $('pilot-chart').parentNode.hidden = true;  // chart library unavailable: the hour-by-hour table below still has every number
+    } else {
+      var pts = hours.map(function (h) { return { x: new Date(h.time_utc).getTime(), y: h.stage_mllw_ft, h: h }; });
+      var t0 = pts[0].x, t1 = pts[pts.length - 1].x;
+      var top = Math.max(4.2, Math.ceil(peak.stage_mllw_ft + 0.3));
+      var datasets = [{ label: 'NWS forecast (ft MLLW)', data: pts, borderColor: '#1d5f94', backgroundColor: '#1d5f94', borderWidth: 2, pointRadius: 0, pointHoverRadius: 6, tension: 0.2, order: 1 }];
+      if (obs.available && !obsStale) {
+        var ot = new Date(obs.time_utc).getTime();
+        if (ot >= t0 && ot <= t1) datasets.push({ label: 'Latest measurement', data: [{ x: ot, y: obs.stage_mllw_ft }], borderColor: '#0f172a', backgroundColor: '#0f172a', pointRadius: 5, pointHoverRadius: 7, showLine: false, order: 0 });
+      }
+      [['action', 'NWS action stage', '#a16207'], ['minor', 'NWS minor flood stage', '#c2410c'], ['moderate', 'NWS moderate flood stage', '#b91c1c'], ['major', 'NWS major flood stage', '#7f1d1d']].forEach(function (n) {
+        var v = P.thresholds_mllw_ft[n[0]];
+        if (v > top) return;
+        datasets.push({ label: n[1] + ' (' + v.toFixed(1) + ' ft)', data: [{ x: t0, y: v }, { x: t1, y: v }], borderColor: n[2], borderDash: [5, 4], borderWidth: 1, pointRadius: 0, pointHitRadius: 0, hoverRadius: 0, order: 2, isStage: true });
+      });
+      var chartInstance = new Chart($('pilot-chart'), {
+        type: 'line',
+        data: { datasets: datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: false,
+          parsing: false,
+          interaction: { mode: 'nearest', axis: 'x', intersect: false },
+          scales: {
+            x: { type: 'linear', min: t0, max: t1,
+              afterBuildTicks: function (scale) {
+                var ticks = [], step = 6 * 3600000;
+                for (var t = t0; t <= t1; t += step) ticks.push({ value: t });
+                scale.ticks = ticks;
+              },
+              ticks: { callback: function (v) { return clock(v, true); }, maxRotation: 0 } },
+            y: { min: 0, max: top, title: { display: true, text: 'ft above MLLW' } }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 11 }, } },
+            tooltip: {
+              filter: function (item) { return !item.dataset.isStage; },
+              callbacks: {
+                title: function (items) { return when(items[0].raw.x); },
+                label: function (item) { return item.dataset.label + ': ' + item.raw.y.toFixed(2) + ' ft MLLW (' + (item.raw.y + OFF).toFixed(2) + ' ft NAVD88)'; },
+                afterBody: function (items) {
+                  var h = items[0].raw.h;
+                  if (!h) return '';
+                  return [h.roads_reached ? h.roads_reached + ' assessed road' + (h.roads_reached === 1 ? '' : 's') + ' could be reached; deepest rough estimate about ' + range(h.deepest_estimate_in) + ' (unverified)' : 'No assessed road reached. This does not mean other places are dry.',
+                    'Click to show this level on the map.'];
+                }
+              }
+            }
+          },
+          onClick: function (evt) {
+            var hit = chartInstance.getElementsAtEventForMode(evt, 'nearest', { axis: 'x', intersect: false }, true).filter(function (e) { return chartInstance.data.datasets[e.datasetIndex].isStage !== true; });
+            if (!hit.length) return;
+            var p = chartInstance.data.datasets[hit[0].datasetIndex].data[hit[0].index];
+            setLevel(p.y);
+            var m = $('pilot-map');
+            if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    }
   } else {
     $('pilot-chart-wrap').hidden = true;
   }

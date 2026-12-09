@@ -7,6 +7,7 @@ zones/gwynns-island.geometry.json. Without pilot data the page says the informat
 import json
 from pathlib import Path
 
+from feedback import feedback_html
 from pages.common import safe_template
 
 PILOT_JS = (Path(__file__).resolve().parent / 'js' / 'pilot.js').read_bytes().decode('utf-8')
@@ -30,9 +31,8 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gwynn's Island and Hudgins (exploratory) — Mathews Flood Monitor</title>
-<meta name="description" content="Exploratory, unverified estimate of which Gwynn's Island and Hudgins roads a given water level could reach, and by roughly how much. Not an alert.">
-<meta name="robots" content="noindex">
+<title>Gwynn's Island and Hudgins flood research (exploratory) | Mathews Flood Monitor</title>
+<meta name="description" content="Exploratory, unverified research on which Gwynn's Island and Hudgins, Virginia roads a tide or storm water level could reach, with the NWS Piankatank River forecast. Not an alert. Community input welcome.">
 <style>
 :root{--ink:#1e293b;--mut:#475569;--line:#e2e8f0;--bg:#f8fafc}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
@@ -68,7 +68,7 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--mut);fon
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
-<header class="top"><strong>Mathews Flood Monitor</strong><a href="index.html">Blackwater dashboard</a><a href="about.html">About</a><a href="science.html">Methods &amp; evidence</a></header>
+<header class="top"><strong>Mathews Flood Monitor</strong><a href="index.html">Blackwater dashboard</a><a href="alerts.html">Alerts</a><a href="guide.html">Guide</a><a href="gwynns_island.html" aria-current="page"><u>Exploring: Gwynn's Island</u> <span class="tag">experimental</span></a><a href="about.html">About</a><a href="science.html">Methods &amp; evidence</a><a href="#feedback">Send input</a></header>
 <main id="main-content" class="wrap">
 <h1>Gwynn's Island and Hudgins <span class="tag">EXPLORATORY</span></h1>
 <p class="note">Research toward covering more of Mathews County. Separate from the Blackwater monitor, which is the only area with checked depth estimates.</p>
@@ -83,8 +83,8 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--mut);fon
 
 <div class="card" id="pilot-chart-wrap" style="margin-bottom:12px">
  <h2>NWS forecast for the gauge, with the official NWS stages</h2>
- <svg id="pilot-chart" role="img" aria-label="Forecast water level at the Piankatank gauge for the next 48 hours, with NWS action, minor, moderate and major stages"></svg>
- <p class="note">Feet above MLLW. Dashed lines are the NWS stages for this gauge. The dot is the latest measurement. This is the NWS forecast as published; we have not yet tested how accurate it is for this gauge. We are now saving every forecast so that we can.</p>
+ <div style="position:relative;height:260px"><canvas id="pilot-chart" role="img" aria-label="Forecast water level at the Piankatank gauge for the next 48 hours, with NWS action, minor, moderate and major stages. The same numbers are in the table below."></canvas></div>
+ <p class="note">Feet above MLLW. Hover or touch the line to see the time, level and rough road estimates; click or tap a point to move the map to that level. Dashed lines are the NWS stages for this gauge. The black dot is the latest measurement. This is the NWS forecast as published; we have not yet tested how accurate it is for this gauge. We are now saving every forecast so that we can.</p>
  <details><summary>Hour by hour: roads reached and the deepest rough estimate</summary>
  <div class="scroll"><table id="pilot-hours"><thead><tr><th>Time</th><th>Level</th><th>Roads</th><th>Deepest (rough)</th></tr></thead><tbody></tbody></table></div></details>
 </div>
@@ -129,9 +129,11 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--mut);fon
 <li><strong>One gauge:</strong> everything is driven by the Piankatank gauge, about 2 km from the island. If it is wrong or offline, this page is wrong or says it is unavailable.</li>
 <li><strong>Not verified:</strong> no road-level flood record from this area has been used. We are asking the county for the November 26-27 records so that we can test this. Until then, treat every mark as a question to check.</li>
 </ul></div>
+__FEEDBACK__
 <p class="note" id="pilot-updated"></p>
 </main>
 <footer>Elevation: USGS 3DEP (public domain). Roads: U.S. Census TIGER. Water level: NOAA National Water Prediction Service. Independent community research by Howard Hottinger; no agency endorsement is implied. Never enter flooded roads.</footer>
+<script src="assets/chart.umd.min.js"></script>
 <script id="pilot-data" type="application/json">__PILOT__</script>
 <script id="pilot-geo" type="application/json">__GEO__</script>
 <script>
@@ -143,7 +145,7 @@ __JS__</script>
 @safe_template
 def _render(_site_status, pilot, geometry):
     return (TEMPLATE.replace('__PILOT__', _json_for_script(pilot))
-            .replace('__GEO__', _json_for_script(geometry)).replace('__JS__', PILOT_JS))
+            .replace('__GEO__', _json_for_script(geometry)).replace('__FEEDBACK__', feedback_html()).replace('__JS__', PILOT_JS))
 
 
 def build_pilot_html(pilot, geometry):

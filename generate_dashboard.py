@@ -18,6 +18,7 @@ Generates a complete, modern, human-friendly multi-page web portal:
 Author: Antigravity Assistant for Mathews County Flood Prediction Project
 """
 
+import seo
 import argparse
 import csv
 import json
@@ -74,35 +75,35 @@ def main():
     # 1. Build index.html & flood_dashboard.html
     index_html = build_index_html(status, obs_rows, fcst_rows)
     with open("index.html", "w", encoding="utf-8") as f:
-        f.write(index_html)
+        f.write(seo.inject(index_html, "index.html"))
     with open("flood_dashboard.html", "w", encoding="utf-8") as f:
-        f.write(index_html)
+        f.write(seo.inject(index_html, "flood_dashboard.html"))
     print("[+] Generated: index.html & flood_dashboard.html (Live Monitor & Interactive Map)")
 
     # 2. Build alerts.html & subscribe.html (subscribe redirects to alerts)
     alerts_html = build_alerts_html(status)
     with open("alerts.html", "w", encoding="utf-8") as f:
-        f.write(alerts_html)
+        f.write(seo.inject(alerts_html, "alerts.html"))
     with open("subscribe.html", "w", encoding="utf-8") as f:
-        f.write(build_subscribe_redirect())
+        f.write(seo.inject(build_subscribe_redirect(), "subscribe.html"))
     print("[+] Generated: alerts.html (dedicated mobile alerts guide) & subscribe.html (redirect)")
 
     # 3. Build about.html
     about_html = build_about_html(status)
     with open("about.html", "w", encoding="utf-8") as f:
-        f.write(about_html)
+        f.write(seo.inject(about_html, "about.html"))
     print("[+] Generated: about.html (The Story, Public History & Physical Breakthroughs)")
 
     # 4. Build guide.html
     guide_html = build_guide_html(status)
     with open("guide.html", "w", encoding="utf-8") as f:
-        f.write(guide_html)
+        f.write(seo.inject(guide_html, "guide.html"))
     print("[+] Generated: guide.html (4 Flood Severity Tiers, Vehicle Safety & Plain-English Glossary)")
 
     # 5. Build data.html
     data_html = build_data_html(status, ground_truth_rows, obs_rows)
     with open("data.html", "w", encoding="utf-8") as f:
-        f.write(data_html)
+        f.write(seo.inject(data_html, "data.html"))
     print("[+] Generated: data.html (Historical Storm Comparisons & Public Data Downloads)")
 
     # 6. Build science.html
@@ -114,7 +115,7 @@ def main():
 
     science_html = build_science_html(status, evidence)
     with open("science.html", "w", encoding="utf-8") as f:
-        f.write(science_html)
+        f.write(seo.inject(science_html, "science.html"))
     print("[+] Generated: science.html (Scientific Methodology, Empirical Benchmarks & Changelog)")
 
     # 7. Exploratory Gwynn's Island screening page. Optional input: without pilot data the page says "unavailable".
@@ -130,7 +131,7 @@ def main():
     with open(geometry_path, "r", encoding="utf-8") as f:
         pilot_geometry = json.load(f)
     with open("gwynns_island.html", "w", encoding="utf-8") as f:
-        f.write(build_pilot_html(pilot, pilot_geometry))
+        f.write(seo.inject(build_pilot_html(pilot, pilot_geometry), "gwynns_island.html"))
     print("[+] Generated: gwynns_island.html (exploratory screening pilot)")
 
 if __name__ == "__main__":
