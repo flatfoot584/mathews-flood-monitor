@@ -5,8 +5,11 @@ Optional and isolated: this script never touches latest_status.json, alerts or t
 It writes pilot_gwynns_island.json (regenerated each run, published) and appends to pilot_forecast_archive.csv
 (persistent: the only record of what NWS forecast for this gauge and when, so its accuracy can be scored later).
 
-The zone is a "screening" zone: terrain only. It reports which roads a water level could reach and NEVER a depth
-(micro_topography enforces that; tests/test_pilot_zone.py pins it). A missing value is "unknown", never "dry".
+The zone is a "screening" zone: terrain only. The engine (micro_topography) reports which roads a water level could
+reach and never a depth, and that gate is unchanged. On the owner's request (Dec 9, 2026) this page ALSO shows a rough
+geometric estimate, computed here and nowhere else: the water-level height above each road's lowest dip, with a stated
++/- range. It is not the Blackwater depth model, it is unverified, and tests pin its limits. A missing value is
+"unknown", never "dry".
 """
 import argparse
 import csv
@@ -28,6 +31,11 @@ THRESHOLDS = {'action': 2.5, 'minor': 3.0, 'moderate': 3.5, 'major': 4.0}
 ARCHIVE_FIELDS = ['gauge', 'issued_at_utc', 'fetched_at_utc', 'valid_time_utc', 'lead_hours',
                   'forecast_stage_mllw_ft', 'observed_stage_mllw_ft', 'verified_at_utc']
 FORECAST_WINDOW_HOURS = 48
+# Geometric estimate: gauge level minus the road's lowest dip, 12 in per ft. Error comes from lidar (0.34-0.57 ft at
+# 95%) plus the datum offset (confirmed to 0.03 ft); the +/- ignores that water levels differ between places
+# (about 1.6 ft between nearby gauges on Nov 26, 2026), which is why the page also says it is unverified.
+ESTIMATE = {'method': 'gauge water level minus the road\'s lowest dip', 'inches_per_foot': 12.0, 'plus_minus_in': 7.0,
+            'applies_to': 'the lowest dip of each road only; other parts of the road may be shallower or dry'}
 OBS_MATCH_MINUTES = 10
 VERIFY_AFTER_MINUTES = 30
 
@@ -66,6 +74,18 @@ def evaluate(zone, stage_mllw_ft):
                   key=lambda name: zone.streets[name]['invert_mllw_ft'])
 
 
+def water_above_low_point_in(stage_mllw_ft, invert_mllw_ft):
+    """Rough height of the gauge water level above a road's lowest dip, in inches (never negative)."""
+    return round(max(0.0, (stage_mllw_ft - invert_mllw_ft) * ESTIMATE['inches_per_foot']), 1)
+
+
+def road_estimates(zone, stage_mllw_ft):
+    """Roads the level could reach, deepest estimate first: [{'name', 'water_above_low_point_in'}]."""
+    rows = [{'name': name, 'water_above_low_point_in': water_above_low_point_in(stage_mllw_ft, zone.streets[name]['invert_mllw_ft'])}
+            for name in evaluate(zone, stage_mllw_ft)]
+    return sorted(rows, key=lambda row: -row['water_above_low_point_in'])
+
+
 def build_status(zone, observed, forecast, issued_at, now, health=None):
     """Pure: build the public pilot status. No network, no depth values anywhere."""
     offset = zone.datum_offset_navd88_minus_mllw_ft
@@ -77,7 +97,7 @@ def build_status(zone, observed, forecast, issued_at, now, health=None):
         'calibration_status': zone.calibration_status, 'exploratory': True,
         'generated_at_utc': now.isoformat(),
         'gauge': {'id': GAUGE, 'name': GAUGE_NAME, 'datum_offset_navd88_minus_mllw_ft': offset},
-        'thresholds_mllw_ft': THRESHOLDS, 'roads': roads,
+        'thresholds_mllw_ft': THRESHOLDS, 'estimate': ESTIMATE, 'roads': roads,
         'observation': {'available': False}, 'forecast': {'available': False},
         'source_health': health or {},
     }
@@ -86,17 +106,21 @@ def build_status(zone, observed, forecast, issued_at, now, health=None):
         reached = evaluate(zone, stage)
         status['observation'] = {'available': True, 'time_utc': when.isoformat(), 'stage_mllw_ft': round(stage, 2),
                                  'stage_navd88_ft': round(stage + offset, 2), 'roads_reached': len(reached),
-                                 'roads_reached_names': reached}
+                                 'roads_reached_names': reached, 'road_estimates': road_estimates(zone, stage)}
     horizon = now + timedelta(hours=FORECAST_WINDOW_HOURS)
     hours = [(w, s) for w, s in forecast if now - timedelta(hours=1) <= w <= horizon]
     if hours:
-        rows = [{'time_utc': w.isoformat(), 'stage_mllw_ft': round(s, 2), 'roads_reached': len(evaluate(zone, s))}
-                for w, s in hours]
+        rows = []
+        for w, s in hours:
+            estimates = road_estimates(zone, s)
+            rows.append({'time_utc': w.isoformat(), 'stage_mllw_ft': round(s, 2), 'roads_reached': len(estimates),
+                         'deepest_estimate_in': estimates[0]['water_above_low_point_in'] if estimates else 0.0})
         peak_when, peak_stage = max(hours, key=lambda item: item[1])
         status['forecast'] = {
             'available': True, 'issued_at_utc': issued_at, 'hours': rows,
             'peak': {'time_utc': peak_when.isoformat(), 'stage_mllw_ft': round(peak_stage, 2),
-                     'roads_reached': len(evaluate(zone, peak_stage)), 'roads_reached_names': evaluate(zone, peak_stage)},
+                     'roads_reached': len(evaluate(zone, peak_stage)), 'roads_reached_names': evaluate(zone, peak_stage),
+                     'road_estimates': road_estimates(zone, peak_stage)},
             'hours_at_or_above_nws_minor': sum(1 for _, s in hours if s >= THRESHOLDS['minor']),
             'verified_for_this_gauge': False,
         }

@@ -126,6 +126,49 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual([p.name for p in Path(directory).iterdir()], ['a.csv'])
 
 
+class EstimateTests(unittest.TestCase):
+    def test_estimate_is_gauge_level_minus_lowest_dip_at_12_inches_per_foot(self):
+        self.assertEqual(pilot_zone.water_above_low_point_in(5.0, 4.0), 12.0)
+        self.assertEqual(pilot_zone.water_above_low_point_in(4.25, 4.0), 3.0)
+        self.assertEqual(pilot_zone.water_above_low_point_in(3.0, 4.0), 0.0)
+
+    def test_only_reached_roads_get_an_estimate_deepest_first(self):
+        rows = pilot_zone.road_estimates(ZONE, 3.0)
+        self.assertEqual(len(rows), len(pilot_zone.evaluate(ZONE, 3.0)))
+        self.assertTrue(all(r['water_above_low_point_in'] >= 0 for r in rows))
+        values = [r['water_above_low_point_in'] for r in rows]
+        self.assertEqual(values, sorted(values, reverse=True))
+        for row in rows:
+            self.assertGreaterEqual(3.0, ZONE.streets[row['name']]['invert_mllw_ft'])
+
+    def test_no_estimate_when_nothing_is_reached_or_data_is_missing(self):
+        self.assertEqual(pilot_zone.road_estimates(ZONE, 0.5), [])
+        status = pilot_zone.build_status(ZONE, [], [], None, NOW)
+        self.assertNotIn('road_estimates', status['observation'])
+        self.assertNotIn('hours', status['forecast'])
+
+    def test_status_states_the_method_and_the_plus_minus(self):
+        status = pilot_zone.build_status(ZONE, series((-1, 5.25)), series((1, 5.25)), 'x', NOW)
+        self.assertEqual(status['estimate']['inches_per_foot'], 12.0)
+        self.assertGreaterEqual(status['estimate']['plus_minus_in'], 7.0)
+        self.assertIn('lowest dip', status['estimate']['applies_to'])
+        self.assertEqual(status['forecast']['hours'][0]['deepest_estimate_in'],
+                         status['forecast']['peak']['road_estimates'][0]['water_above_low_point_in'])
+
+    def test_estimate_does_not_leak_into_the_engine_or_blackwater(self):
+        for tenth in range(0, 100):
+            result = micro_topography.evaluate_compound_inundation(tenth / 10, 1.0, ZONE)
+            self.assertIsNone(result['total_compound_depth_in'])
+        for name in ('micro_topography.py', 'check_alerts.py', 'runtime_safety.py'):
+            self.assertNotIn('water_above_low_point', (ROOT / name).read_text(), name)
+
+    def test_page_script_uses_the_status_constants_not_its_own(self):
+        js = pilot_page.PILOT_JS
+        self.assertIn('P.estimate.inches_per_foot', js)
+        self.assertIn('P.estimate.plus_minus_in', js)
+        self.assertIn('Math.max(0, (level - invert) * PER_FT)', js)
+
+
 class FetchTests(unittest.TestCase):
     def test_fetch_uses_the_gauge_endpoints_and_survives_outage(self):
         with patch.object(pilot_zone.ingest, 'fetch_json', return_value=None) as fetch:
@@ -141,16 +184,18 @@ class PageTests(unittest.TestCase):
 
     def test_page_carries_the_exploratory_warnings(self):
         page = self.render(pilot_zone.build_status(ZONE, series((-1, 1.0)), series((1, 1.0)), 'x', NOW))
-        for text in ('EXPLORATORY', 'Not verified. Not an alert. Not a depth.', 'not</strong> confirmed dry',
-                     'community research project with no warranty', 'Content-Security-Policy', 'noindex'):
+        for text in ('EXPLORATORY', 'Not verified. Not an alert. Rough estimates only.', 'not</strong> confirmed dry',
+                     'Never drive through floodwater', 'lowest dip only', 'community research project with no warranty',
+                     'Content-Security-Policy', 'noindex'):
             self.assertIn(text, page)
 
-    def test_page_data_has_no_depth_and_states_that_none_is_given(self):
+    def test_page_data_has_no_modeled_depth_and_says_the_estimate_is_rough(self):
         status = pilot_zone.build_status(ZONE, series((-1, 5.3)), series((1, 5.3)), 'x', NOW)
         page = self.render(status)
         data = json.loads(re.search(r'<script id="pilot-data"[^>]*>(.*?)</script>', page, re.S).group(1))
         self.assertEqual(list(depth_like_keys(data)), [])
-        self.assertIn('No.</strong> There is nothing here to check a depth against yet', page)
+        self.assertIn('Rough geometric estimate only', page)
+        self.assertIn('Nothing here to check it against yet', page)
 
     def test_page_renders_when_pilot_data_is_missing(self):
         page = pilot_page.build_pilot_html(None, GEOMETRY)
