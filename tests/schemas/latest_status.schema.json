@@ -1,0 +1,992 @@
+{
+ "$comment": "Structural contract for latest_status.json (JSON Schema subset checked by tests/test_status_schema.py). Measurements may be null so a sensor outage never fails validation; structure, key names and basic types may not drift. Derived from the golden scenarios, the replayed pipeline run and the live file (Dec 2026).",
+ "properties": {
+  "alerting_enabled": {
+   "type": "boolean"
+  },
+  "current_conditions": {
+   "properties": {
+    "action_stage_threshold_ft": {
+     "type": "number"
+    },
+    "along_bay_wind_vector_mph": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "bay_hydraulic_gradient_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "bay_hydraulic_pressure_direction": {
+     "type": "string"
+    },
+    "bay_hydraulic_slope_ft_per_mile": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "community_name": {
+     "type": "string"
+    },
+    "community_streets": {
+     "additionalProperties": {
+      "properties": {
+       "benchmark_mllw_ft": {
+        "type": "number"
+       },
+       "code": {
+        "type": "string"
+       },
+       "depth_in": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "description": {
+        "type": "string"
+       },
+       "ditch_mllw_ft": {
+        "type": "number"
+       },
+       "high_mllw_ft": {
+        "type": "number"
+       },
+       "invert_mllw_ft": {
+        "type": "number"
+       },
+       "invert_navd88_ft": {
+        "type": "number"
+       },
+       "name": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "depth_in",
+       "description",
+       "invert_mllw_ft",
+       "invert_navd88_ft",
+       "name",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "object"
+    },
+    "cross_bay_wind_vector_mph": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "estimated_local_flood_depth_in": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "flood_inundation_threshold_ft": {
+     "type": "number"
+    },
+    "flood_risk_label": {
+     "type": "string"
+    },
+    "flood_risk_tier": {
+     "type": "number"
+    },
+    "observation_timestamp_local": {
+     "type": "string"
+    },
+    "pluvial_trapped_depth_in": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sewells_point_pred_tide_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sewells_point_storm_surge_residual_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sewells_point_water_level_mllw_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "site_sectors": {
+     "additionalProperties": {
+      "properties": {
+       "bank_mllw_ft": {
+        "type": "number"
+       },
+       "depth_in": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "description": {
+        "type": "string"
+       },
+       "invert_mllw_ft": {
+        "type": "number"
+       },
+       "invert_navd88_ft": {
+        "type": "number"
+       },
+       "is_submerged": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "name": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "depth_in",
+       "invert_mllw_ft",
+       "invert_navd88_ft",
+       "is_submerged",
+       "name",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "object"
+    },
+    "stage_trend_3h_ft_per_hr": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "tidal_depth_in": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "vehicle_passability": {
+     "type": "string"
+    },
+    "vehicle_passability_code": {
+     "type": "string"
+    },
+    "vehicle_passability_desc": {
+     "type": "string"
+    },
+    "ware_river_stage_mllw_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "ware_river_stage_navd88_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "windmill_point_storm_surge_residual_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "windmill_point_water_level_mllw_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_air_temp_f": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_baro_pressure_mb": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_storm_surge_residual_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_water_level_mllw_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_wind_dir_cardinal": {
+     "type": "string"
+    },
+    "yorktown_wind_dir_deg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_wind_gust_mph": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "yorktown_wind_speed_mph": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "action_stage_threshold_ft",
+    "along_bay_wind_vector_mph",
+    "bay_hydraulic_gradient_ft",
+    "bay_hydraulic_pressure_direction",
+    "bay_hydraulic_slope_ft_per_mile",
+    "community_name",
+    "community_streets",
+    "cross_bay_wind_vector_mph",
+    "estimated_local_flood_depth_in",
+    "flood_inundation_threshold_ft",
+    "flood_risk_label",
+    "flood_risk_tier",
+    "observation_timestamp_local",
+    "pluvial_trapped_depth_in",
+    "sewells_point_pred_tide_ft",
+    "sewells_point_storm_surge_residual_ft",
+    "sewells_point_water_level_mllw_ft",
+    "site_sectors",
+    "stage_trend_3h_ft_per_hr",
+    "tidal_depth_in",
+    "vehicle_passability",
+    "vehicle_passability_code",
+    "vehicle_passability_desc",
+    "ware_river_stage_mllw_ft",
+    "ware_river_stage_navd88_ft",
+    "windmill_point_storm_surge_residual_ft",
+    "windmill_point_water_level_mllw_ft",
+    "yorktown_air_temp_f",
+    "yorktown_baro_pressure_mb",
+    "yorktown_storm_surge_residual_ft",
+    "yorktown_water_level_mllw_ft",
+    "yorktown_wind_dir_cardinal",
+    "yorktown_wind_dir_deg",
+    "yorktown_wind_gust_mph",
+    "yorktown_wind_speed_mph"
+   ],
+   "type": "object"
+  },
+  "data_quality": {
+   "properties": {
+    "alerts_all_clear_allowed": {
+     "type": "boolean"
+    },
+    "current_available": {
+     "type": "boolean"
+    },
+    "forecast_available": {
+     "type": "boolean"
+    },
+    "forecast_hours_available": {
+     "type": "number"
+    },
+    "forecast_usable": {
+     "type": "boolean"
+    },
+    "max_age_minutes": {
+     "type": "number"
+    },
+    "reasons": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "state": {
+     "enum": [
+      "healthy",
+      "degraded"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "alerts_all_clear_allowed",
+    "current_available",
+    "forecast_available",
+    "forecast_hours_available",
+    "forecast_usable",
+    "max_age_minutes",
+    "reasons",
+    "state"
+   ],
+   "type": "object"
+  },
+  "data_quality_flags": {
+   "type": "array"
+  },
+  "forecast_48h_outlook": {
+   "properties": {
+    "advisory_summary": {
+     "type": "string"
+    },
+    "bay_hydraulic_slope_summary": {
+     "type": "string"
+    },
+    "hours_at_or_above_action_stage": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_depth_time_local": {
+     "type": "string"
+    },
+    "peak_estimated_flood_depth_in": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_estimated_flood_depth_q10_in": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_estimated_flood_depth_q90_in": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_forecast_stage_mllw_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_forecast_stage_q10_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_forecast_stage_q90_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_forecast_stage_time_local": {
+     "type": "string"
+    },
+    "peak_hazard_time_local": {
+     "type": "string"
+    },
+    "peak_risk_label": {
+     "type": "string"
+    },
+    "peak_risk_tier": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "peak_vehicle_passability": {
+     "type": "string"
+    },
+    "peak_vehicle_passability_code": {
+     "type": "string"
+    },
+    "scenario_range_summary": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "advisory_summary",
+    "bay_hydraulic_slope_summary",
+    "hours_at_or_above_action_stage",
+    "peak_depth_time_local",
+    "peak_estimated_flood_depth_in",
+    "peak_estimated_flood_depth_q10_in",
+    "peak_estimated_flood_depth_q90_in",
+    "peak_forecast_stage_mllw_ft",
+    "peak_forecast_stage_q10_ft",
+    "peak_forecast_stage_q90_ft",
+    "peak_forecast_stage_time_local",
+    "peak_hazard_time_local",
+    "peak_risk_label",
+    "peak_risk_tier",
+    "peak_vehicle_passability",
+    "peak_vehicle_passability_code",
+    "scenario_range_summary"
+   ],
+   "type": "object"
+  },
+  "forecast_hourly_timeline": {
+   "items": {
+    "properties": {
+     "along_bay_wind_mph": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "bay_hydraulic_gradient_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "community_streets": {
+      "type": "object"
+     },
+     "compound_flood_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "compound_flood_depth_q10_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "compound_flood_depth_q90_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "cross_bay_wind_mph": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "forecast_source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "forecast_stage_mllw_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "forecast_stage_q10_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "forecast_stage_q90_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "nwps_raw_stage_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "nws_pop_pct": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "nws_short_forecast": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nws_temp_f": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "nws_wind_cardinal": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nws_wind_dir_deg": {
+      "type": [
+       "number",
+       "string",
+       "null"
+      ]
+     },
+     "nws_wind_speed_mph": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "pluvial_trapped_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "precipitation_available": {
+      "type": "boolean"
+     },
+     "rain_forecast_hourly_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "rain_rolling_6h_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "risk_label": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "risk_tier": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sector_ditches_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sector_driveway_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sector_garage_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sector_road_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sector_yard_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sewells_pred_tide_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "shadow_adjusted_stage_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "tidal_depth_in": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "timestamp_local": {
+      "type": "string"
+     },
+     "timestamp_utc": {
+      "type": "string"
+     },
+     "vehicle_passability": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "vehicle_passability_code": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "vehicle_passability_desc": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "weather_available": {
+      "type": "boolean"
+     },
+     "windmill_pred_tide_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "yorktown_pred_tide_ft": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "along_bay_wind_mph",
+     "bay_hydraulic_gradient_ft",
+     "community_streets",
+     "compound_flood_depth_in",
+     "compound_flood_depth_q10_in",
+     "compound_flood_depth_q90_in",
+     "cross_bay_wind_mph",
+     "forecast_source",
+     "forecast_stage_mllw_ft",
+     "forecast_stage_q10_ft",
+     "forecast_stage_q90_ft",
+     "nwps_raw_stage_ft",
+     "nws_pop_pct",
+     "nws_short_forecast",
+     "nws_temp_f",
+     "nws_wind_cardinal",
+     "nws_wind_dir_deg",
+     "nws_wind_speed_mph",
+     "pluvial_trapped_depth_in",
+     "precipitation_available",
+     "rain_forecast_hourly_in",
+     "rain_rolling_6h_in",
+     "risk_label",
+     "risk_tier",
+     "sector_ditches_depth_in",
+     "sector_driveway_depth_in",
+     "sector_garage_depth_in",
+     "sector_road_depth_in",
+     "sector_yard_depth_in",
+     "sewells_pred_tide_ft",
+     "shadow_adjusted_stage_ft",
+     "tidal_depth_in",
+     "timestamp_local",
+     "timestamp_utc",
+     "vehicle_passability",
+     "vehicle_passability_code",
+     "vehicle_passability_desc",
+     "weather_available",
+     "windmill_pred_tide_ft",
+     "yorktown_pred_tide_ft"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "forecast_issued_at_utc": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "forecast_method": {
+   "type": "string"
+  },
+  "fort_monroe": {
+   "properties": {
+    "datum_offset_ft": {
+     "type": "number"
+    },
+    "elevation_navd88_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "fresh": {
+     "type": "boolean"
+    },
+    "model_promoted": {
+     "type": "boolean"
+    },
+    "observation_time_utc": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "received_at_utc": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "role": {
+     "type": "string"
+    },
+    "station": {
+     "type": "string"
+    },
+    "water_level_mllw_ft": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "datum_offset_ft",
+    "elevation_navd88_ft",
+    "fresh",
+    "model_promoted",
+    "observation_time_utc",
+    "received_at_utc",
+    "role",
+    "station",
+    "water_level_mllw_ft"
+   ],
+   "type": "object"
+  },
+  "live_verification": {
+   "properties": {
+    "interpretation": {
+     "type": "string"
+    },
+    "issued_rows": {
+     "type": "number"
+    },
+    "results": {
+     "items": {
+      "properties": {
+       "false_alarms": {
+        "type": "number"
+       },
+       "high_water_n": {
+        "type": "number"
+       },
+       "lead_hours": {
+        "type": "number"
+       },
+       "mae_ft": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "misses": {
+        "type": "number"
+       },
+       "n": {
+        "type": "number"
+       },
+       "nwps_false_alarms": {
+        "type": "number"
+       },
+       "nwps_mae_ft": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "nwps_misses": {
+        "type": "number"
+       },
+       "skill_delta_ft": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "skill_improvement_pct": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "lead_hours",
+       "n",
+       "mae_ft",
+       "nwps_mae_ft"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "summary": {
+     "properties": {
+      "overall_nwps_mae_ft": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "overall_operational_mae_ft": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "since_raw_nwps_cutover": {
+       "type": "object"
+      },
+      "verified_rows": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "verified_rows",
+      "overall_operational_mae_ft",
+      "overall_nwps_mae_ft"
+     ],
+     "type": "object"
+    },
+    "updated_at_utc": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "interpretation",
+    "issued_rows",
+    "results",
+    "summary",
+    "updated_at_utc"
+   ],
+   "type": "object"
+  },
+  "official_nws_alerts": {
+   "properties": {
+    "alerts": {
+     "items": {
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "available": {
+     "type": "boolean"
+    },
+    "retrieved_at_utc": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "alerts",
+    "available",
+    "source"
+   ],
+   "type": "object"
+  },
+  "source_health": {
+   "additionalProperties": {
+    "properties": {
+     "available": {
+      "type": "boolean"
+     },
+     "cached": {
+      "type": "boolean"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "retrieved_at_utc": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "available",
+     "cached"
+    ],
+    "type": "object"
+   },
+   "type": "object"
+  },
+  "status_generated_at_local": {
+   "type": "string"
+  },
+  "status_generated_at_utc": {
+   "type": "string"
+  },
+  "system_location": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "alerting_enabled",
+  "current_conditions",
+  "data_quality",
+  "data_quality_flags",
+  "forecast_48h_outlook",
+  "forecast_hourly_timeline",
+  "forecast_issued_at_utc",
+  "forecast_method",
+  "fort_monroe",
+  "live_verification",
+  "official_nws_alerts",
+  "source_health",
+  "status_generated_at_local",
+  "status_generated_at_utc",
+  "system_location"
+ ],
+ "type": "object"
+}
