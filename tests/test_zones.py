@@ -45,7 +45,8 @@ class ZoneFileTests(unittest.TestCase):
     def test_calibrated_zone_declares_how_little_it_is_validated(self):
         evidence = zones.default_zone().data['calibration']['evidence']
         self.assertGreater(evidence['depth_observations'], 100)
-        self.assertIn('in-sample', evidence['validation'])
+        self.assertIn('leave-one-event-out', evidence['validation'].lower())
+        self.assertIn('one location', evidence['validation'].lower())
 
     def test_engine_and_ingest_share_the_zone_values(self):
         zone = zones.default_zone()
@@ -64,8 +65,8 @@ class ZoneFileTests(unittest.TestCase):
         guide, science = dashboard.build_guide_html(status), dashboard.build_science_html(status)
         self.assertIn(f'{abs(zone.datum_offset_navd88_minus_mllw_ft):.2f}', guide)
         self.assertIn(f'{abs(zone.datum_offset_navd88_minus_mllw_ft):.2f}', science)
-        self.assertIn(f'{zone.benchmark_slope_in_per_ft}', science)
-        self.assertIn(f'{abs(zone.benchmark_intercept_in)}', science)
+        self.assertIn(f'{zone.benchmark_slope_in_per_ft:g}', science)
+        self.assertIn(f'{abs(zone.benchmark_intercept_in):g}', science)
 
 
 class ZoneValidationTests(unittest.TestCase):

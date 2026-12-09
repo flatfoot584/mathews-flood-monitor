@@ -15,7 +15,8 @@
     3.4,
     7.35
    ],
-   "validation": "in-sample regression at the benchmark only; street and sector depths are LiDAR-derived and not individually validated; only 15 observations above 5.0 ft MLLW, 1 above 6.0 ft"
+   "validation": "Leave-one-event-out at the benchmark only (each of 50 observation episodes predicted by a model fit without it): MAE 1.05 in. The Nov 26 2026 record flood (stage 7.35 ft, 40 in observed) is predicted within 0.4 in when held out; the six largest events, held out, average 0.86 in absolute error. Street and sector depths are LiDAR-derived and not individually validated. Thin at the top: 15 observations above 5.0 ft MLLW and 1 above 6.0 ft; one location.",
+   "validation_events": 50
   }
  },
  "benchmark": {
@@ -36,8 +37,17 @@
  "model": {
   "flood_stage_threshold_ft": 3.99,
   "benchmark_depth_regression": {
-   "slope_in_per_ft": 10.95,
-   "intercept_in": -43.69
+   "slope_in_per_ft": 12.0,
+   "intercept_in": -48.52,
+   "method": "Physical model: standing water deepens 1 in per in of water-surface rise (12 in/ft); one fitted parameter, the local onset = median(stage - depth/12) over flooded observations = 4.0433 ft MLLW (matches the LiDAR ditch invert 4.05 ft).",
+   "onset_ft": 4.0433,
+   "fitted_on": "192 paired observations, 148 flooded, 2021-05 to 2026-11-26, Daniel Ave benchmark",
+   "recalibrated_on": "2026-12-09",
+   "previous": {
+    "slope_in_per_ft": 10.95,
+    "intercept_in": -43.69,
+    "retired_because": "fit in-sample on 181 observations; under-predicted every one of the six largest events (mean -1.9 in) and showed 0.1-0.7 in of water at 4.00-4.05 ft where 1 of 9 observations was wet"
+   }
   },
   "surface_depth_slope_in_per_ft": 11.2,
   "backwater": {

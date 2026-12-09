@@ -153,15 +153,15 @@ def build_about_html(status):
           <div class="text-sky-600 font-bold text-2xl font-mono">3.99 ft</div>
           <h3 class="font-bold text-slate-900 text-sm">1. The Tipping Point</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            The historical depth relationship begins near 3.99 ft MLLW on the Ware River gauge, when roadside ditches fill and brim over into yards.
+            Roadside ditches begin to brim over near 3.99 ft MLLW on the Ware River gauge. Standing water on the property starts a little higher, near 4.04 ft, and then deepens with the gauge.
           </p>
         </div>
 
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-          <div class="text-sky-600 font-bold text-2xl font-mono">10.95" / ft</div>
+          <div class="text-sky-600 font-bold text-2xl font-mono">12" / ft</div>
           <h3 class="font-bold text-slate-900 text-sm">2. The Inundation Slope</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Every 0.10 ft of river rise yields approximately 1.1 to 1.2 inches of water depth on the property in the historical record.
+            Every 0.10 ft of river rise adds about 1.2 inches of water on the property. This is fitted at one location (the benchmark) and is thinnest above 5 ft on the gauge.
           </p>
         </div>
 

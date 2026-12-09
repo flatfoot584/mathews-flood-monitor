@@ -2,6 +2,7 @@
 import html
 import json
 import os
+from datetime import datetime
 import resident_ui
 from pages.common import build_shared_footer, build_shared_navbar, safe_template
 
@@ -33,7 +34,7 @@ def build_science_html(status, evidence=None):
     changelog = evidence.get("changelog", [])
 
     total_obs = ds.get("total_observations", 204)
-    valid_pairs = ds.get("valid_numerical_pairs", 181)
+    valid_pairs = ds.get("valid_numerical_pairs", 192)
     flooded_obs = ds.get("flooded_observations", 137)
     zero_flood_obs = ds.get("zero_flood_observations", 44)
     corr_flooded_r = ds.get("correlation_flooded_r", 0.9302)
@@ -50,11 +51,20 @@ def build_science_html(status, evidence=None):
     stage1_fcst_mae_in = stage1_fcst.get("test_mae_in", 4.74)
     stage1_fcst_rmse_in = stage1_fcst.get("test_rmse_in", 6.18)
 
-    stage2_r2 = stage2.get("r2", 0.8511)
-    stage2_mae_in = stage2.get("mae_inches", 1.25)
-    stage2_rmse_in = stage2.get("rmse_inches", 1.69)
-    stage2_slope = stage2.get("slope_in_per_ft", 10.95)
-    tipping_point = stage2.get("tipping_point_threshold_mllw_ft", 3.99)
+    stage2_r2 = stage2.get("r2", 0.9009)
+    stage2_mae_in = stage2.get("mae_inches", 1.05)
+    stage2_rmse_in = stage2.get("rmse_inches", 1.58)
+    stage2_slope = stage2.get("slope_in_per_ft", 12.0)
+    tipping_point = stage2.get("tipping_point_threshold_mllw_ft", 4.04)
+
+    _first, _last = (ds.get("observation_date_range") or ["2021-05-29", "2026-09-30"])[:2]
+    _d0, _d1 = datetime.strptime(_first, "%Y-%m-%d"), datetime.strptime(_last, "%Y-%m-%d")
+    obs_span_short = f"{_d0:%b %Y} \u2013 {_d1:%b %Y}"
+    obs_span_long = f"{_d0:%B %Y} to {_d1:%B %Y}"
+    stage2_events = stage2.get("validation_events", 50)
+    stage2_obs = stage2.get("validation_observations", valid_pairs)
+    stage2_intercept = abs(stage2.get("intercept_in", -48.52))
+    stage2_gate = stage2.get("flood_stage_gate_mllw_ft", 3.99)
 
     # Format LiDAR table rows
     lidar_rows_html = ""
@@ -196,7 +206,7 @@ def build_science_html(status, evidence=None):
             <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-calendar-check"></i></div>
           </div>
           <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono">{total_obs} Observations</div>
-          <p class="text-xs text-slate-500 leading-snug">{valid_pairs} paired depth records, May 2021 – Sep 2026 across 10 named storms.</p>
+          <p class="text-xs text-slate-500 leading-snug">{valid_pairs} paired depth records, {obs_span_short} across 10 named storms.</p>
         </div>
 
         <!-- Card 2: Empirical Correlation -->
@@ -246,7 +256,7 @@ def build_science_html(status, evidence=None):
             <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-ruler-combined"></i></div>
           </div>
           <div class="text-2xl sm:text-3xl font-black text-rose-700 font-mono">MAE = {stage2_mae_in:.2f}"</div>
-          <p class="text-xs text-slate-500 leading-snug">R&sup2; = {stage2_r2:.4f}, RMSE = {stage2_rmse_in:.2f}" across 181 ground-truth storm events.</p>
+          <p class="text-xs text-slate-500 leading-snug">Held-out error: each of {stage2_events} events predicted without being used to fit (R&sup2; = {stage2_r2:.3f}, RMSE = {stage2_rmse_in:.2f}"). One location only; streets are not validated.</p>
         </div>
       </div>
     </section>
@@ -290,11 +300,11 @@ def build_science_html(status, evidence=None):
             Stage 2: Hyper-Local Piecewise Inundation Model
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Translates the predicted or observed gauge stage into estimated flood depth in inches on property benchmarks, driveway access corridors, and neighborhood roads using our empirically discovered 3.99 ft tipping point and 10.95 in/ft linear inundation gradient.
+            Translates the predicted or observed gauge stage into estimated flood depth in inches on property benchmarks, driveway access corridors, and neighborhood roads using a {tipping_point:.2f} ft onset of standing water (roadside ditches brim over near {stage2_gate:.2f} ft) and a {stage2_slope:g} in/ft gradient. It is fitted and checked at one benchmark location; other streets are estimates that have not been validated.
           </p>
           <div class="bg-slate-900 text-emerald-200 p-3.5 rounded-lg font-mono text-xs overflow-x-auto shadow-inner">
             <div class="text-slate-400 text-[10px] mb-1 font-sans font-semibold uppercase tracking-wider">Piecewise Inundation Law:</div>
-            Depth(h) = max(0.0, 10.95 &times; Stage<sub>ft</sub> &minus; 43.69) inches
+            Depth(h) = max(0.0, {stage2_slope:g} &times; Stage<sub>ft</sub> &minus; {stage2_intercept:g}) inches
           </div>
         </div>
       </div>
@@ -344,7 +354,7 @@ def build_science_html(status, evidence=None):
                 <td class="px-4 py-3 font-mono text-sky-700 font-bold">Flood Depth (in)</td>
                 <td class="px-4 py-3 text-slate-600">Piecewise Linear Threshold</td>
                 <td class="px-4 py-3 text-slate-600 font-mono">2021–2026 Continuous</td>
-                <td class="px-4 py-3 text-slate-600 font-mono">181 paired observations (same record)</td>
+                <td class="px-4 py-3 text-slate-600 font-mono">{stage2_obs} observations, {stage2_events} events held out one at a time</td>
                 <td class="px-4 py-3 font-mono font-bold text-emerald-700">{stage2_r2:.4f}</td>
                 <td class="px-4 py-3 font-mono font-bold text-emerald-700">{stage2_mae_in:.2f}"</td>
                 <td class="px-4 py-3 font-mono font-bold text-slate-800">{stage2_rmse_in:.2f}"</td>
@@ -424,7 +434,7 @@ def build_science_html(status, evidence=None):
           <i class="fa-solid fa-calculator text-sky-600"></i>
           Observational Dataset Characteristics & Statistical Moments
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500">Distribution analysis of 204 human verification records spanning May 2021 to September 2026.</p>
+        <p class="text-xs sm:text-sm text-slate-500">Distribution analysis of {total_obs} human verification records spanning {obs_span_long}.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

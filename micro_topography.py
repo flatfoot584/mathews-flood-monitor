@@ -120,9 +120,10 @@ def evaluate_compound_inundation(stage_mllw_ft, rain_rolling_6h_in=0.0, zone=Non
         return _screening_result(zone, stage_mllw_ft, rain_rolling_6h_in)
 
     # 1. Base tidal flood depth on property reference marker
-    # Regression: depth = 10.95 * stage - 43.69
+    # Regression (zones/*.json): depth = slope * stage + intercept; Blackwater: 12.0 * stage - 48.52
     if stage_mllw_ft >= zone.flood_stage_threshold_ft:
-        tidal_depth_in = round(zone.benchmark_slope_in_per_ft * stage_mllw_ft + zone.benchmark_intercept_in, 2)
+        # Clamped at zero: the fitted onset can sit above the flood-stage gate (3.99 ft gate, ~4.04 ft onset).
+        tidal_depth_in = round(max(0.0, zone.benchmark_slope_in_per_ft * stage_mllw_ft + zone.benchmark_intercept_in), 2)
     else:
         tidal_depth_in = 0.0
 
