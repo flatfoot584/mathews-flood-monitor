@@ -6,9 +6,9 @@
     "geographic_coordinates": "37.420183, -76.40655",
     "datum_offset_navd88_to_mllw": -1.64,
     "publication_scope": "Aggregate benchmark statistics; raw observer records and notebook images are private.",
-    "refreshed_at_utc": "2026-12-13 07:18:04 UTC",
+    "refreshed_at_utc": "2026-12-13 07:48:13 UTC",
     "observation_statistics_as_of_utc": "2026-12-09 01:50:10 UTC",
-    "live_verification_updated_at_utc": "2026-12-13T07:18:03+00:00"
+    "live_verification_updated_at_utc": "2026-12-13T07:48:12+00:00"
   },
   "dataset_characteristics": {
     "total_observations": 217,
@@ -279,13 +279,13 @@
   ],
   "prospective_verification": {
     "source": "models/live_verification.json",
-    "updated_at_utc": "2026-12-13T07:18:03+00:00",
-    "issued_rows": 5214,
+    "updated_at_utc": "2026-12-13T07:48:12+00:00",
+    "issued_rows": 5220,
     "summary": {
-      "verified_rows": 5009,
-      "nwps_verified_rows": 5009,
-      "overall_operational_mae_ft": 0.2283,
-      "overall_nwps_mae_ft": 0.222,
+      "verified_rows": 5021,
+      "nwps_verified_rows": 5021,
+      "overall_operational_mae_ft": 0.2279,
+      "overall_nwps_mae_ft": 0.2215,
       "overall_skill_delta_ft": -0.0063,
       "overall_skill_improvement_pct": -2.9,
       "high_water_observations": 141,
@@ -296,10 +296,10 @@
       "since_raw_nwps_cutover": {
         "definition": "Rows issued after the October 18, 2026 decision that made raw NOAA NWPS the operational stage (archive rows carrying shadow_adjusted_stage_ft). Earlier rows include the retired wind/hydraulic add-on, so cumulative operational-vs-NWPS scores mix two different forecasts.",
         "first_issue_utc": "2026-10-18T05:17:03+00:00",
-        "verified_rows": 3965,
-        "common_rows": 3965,
-        "operational_mae_ft": 0.2104,
-        "nwps_mae_ft": 0.2107,
+        "verified_rows": 3977,
+        "common_rows": 3977,
+        "operational_mae_ft": 0.2099,
+        "nwps_mae_ft": 0.2102,
         "skill_delta_ft": 0.0003,
         "skill_improvement_pct": 0.1,
         "high_water_observations": 132,
