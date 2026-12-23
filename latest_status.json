@@ -1,113 +1,113 @@
 {
-  "status_generated_at_local": "2026-12-22 23:18:03 EST",
-  "status_generated_at_utc": "2026-12-23 04:18:03 UTC",
+  "status_generated_at_local": "2026-12-22 23:33:06 EST",
+  "status_generated_at_utc": "2026-12-23 04:33:06 UTC",
   "source_health": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8637689&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:04.925501+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8637689&product=air_temperature&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:04.926963+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8637689&product=air_pressure&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:04.952087+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8637689&product=wind&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:04.996712+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:05.258000+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8636580&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:05.298719+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261223%2004:33&end_date=20261226%2004:33&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:05.318393+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:05.339105+00:00",
+      "required": false
+    },
     "https://api.water.noaa.gov/nwps/v1/gauges/WRVV2/stageflow/forecast": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.500289+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:05.383570+00:00",
       "required": true
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8637689&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261223%2004:33&end_date=20261226%2004:33&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.547962+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:05.573424+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8637689&product=wind&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8638610&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.558206+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:05.611633+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8637689&product=air_pressure&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:33&end_date=20261223%2004:33&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.667237+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:05.633556+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8637689&product=air_temperature&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261223%2004:33&end_date=20261226%2004:33&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.673081+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.792004+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:05.714372+00:00",
       "required": false
     },
     "https://api.water.noaa.gov/nwps/v1/gauges/WRVV2/stageflow/observed": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.913615+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8636580&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.915564+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261223%2004:18&end_date=20261226%2004:18&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.926237+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:02.938904+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261223%2004:18&end_date=20261226%2004:18&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.054684+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8638610&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.082277+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261223%2004:18&end_date=20261226%2004:18&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.212338+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261221%2002:18&end_date=20261223%2004:18&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.228583+00:00",
-      "required": false
-    },
-    "https://api.weather.gov/gridpoints/AKQ/80,76": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.663605+00:00",
-      "required": true
-    },
-    "https://api.water.noaa.gov/nwps/v1/gauges/FTMV2/stageflow/observed": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.715190+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:05.909892+00:00",
       "required": false
     },
     "https://api.weather.gov/gridpoints/AKQ/80,76/forecast/hourly": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:03.815872+00:00",
+      "retrieved_at_utc": "2026-12-23T04:33:06.061183+00:00",
       "required": true
+    },
+    "https://api.weather.gov/gridpoints/AKQ/80,76": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:06.142476+00:00",
+      "required": true
+    },
+    "https://api.water.noaa.gov/nwps/v1/gauges/FTMV2/stageflow/observed": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-23T04:33:06.286779+00:00",
+      "required": false
     },
     "https://api.weather.gov/alerts/active?point=37.420183,-76.406550": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-23T04:18:04.087339+00:00"
+      "retrieved_at_utc": "2026-12-23T04:33:07.029404+00:00"
     }
   },
   "alerting_enabled": true,
@@ -115,10 +115,10 @@
   "system_location": "Mathews County, Virginia (Ware River / Mobjack Bay Basin)",
   "data_quality_flags": [],
   "current_conditions": {
-    "observation_timestamp_local": "2026-12-22 22:45:00 EST",
-    "ware_river_stage_mllw_ft": 1.23,
-    "ware_river_stage_navd88_ft": -0.41,
-    "stage_trend_3h_ft_per_hr": -0.34,
+    "observation_timestamp_local": "2026-12-22 23:00:00 EST",
+    "ware_river_stage_mllw_ft": 1.1,
+    "ware_river_stage_navd88_ft": -0.54,
+    "stage_trend_3h_ft_per_hr": -0.345,
     "action_stage_threshold_ft": 4.0,
     "flood_inundation_threshold_ft": 3.99,
     "estimated_local_flood_depth_in": 0.0,
@@ -273,23 +273,23 @@
         "description": "Western community boundary lane. Elevated ridge terrain."
       }
     },
-    "yorktown_wind_speed_mph": 2.23,
-    "yorktown_wind_dir_deg": 103.0,
-    "yorktown_wind_dir_cardinal": "ESE",
-    "yorktown_wind_gust_mph": 3.13,
-    "along_bay_wind_vector_mph": 0.27,
-    "cross_bay_wind_vector_mph": 2.21,
+    "yorktown_wind_speed_mph": 2.91,
+    "yorktown_wind_dir_deg": 90.0,
+    "yorktown_wind_dir_cardinal": "E",
+    "yorktown_wind_gust_mph": 4.03,
+    "along_bay_wind_vector_mph": 1.0,
+    "cross_bay_wind_vector_mph": 2.73,
     "yorktown_baro_pressure_mb": 1023.5,
     "yorktown_air_temp_f": 49.6,
-    "yorktown_water_level_mllw_ft": 1.168,
+    "yorktown_water_level_mllw_ft": 1.047,
     "yorktown_storm_surge_residual_ft": 0.69,
-    "windmill_point_water_level_mllw_ft": 1.358,
-    "windmill_point_storm_surge_residual_ft": 0.82,
-    "sewells_point_water_level_mllw_ft": 1.02,
-    "sewells_point_pred_tide_ft": 0.254,
+    "windmill_point_water_level_mllw_ft": 1.316,
+    "windmill_point_storm_surge_residual_ft": 0.83,
+    "sewells_point_water_level_mllw_ft": 0.892,
+    "sewells_point_pred_tide_ft": 0.131,
     "sewells_point_storm_surge_residual_ft": 0.7,
-    "bay_hydraulic_gradient_ft": 0.12,
-    "bay_hydraulic_slope_ft_per_mile": 0.0026,
+    "bay_hydraulic_gradient_ft": 0.13,
+    "bay_hydraulic_slope_ft_per_mile": 0.00281,
     "bay_hydraulic_pressure_direction": "Equilibrium (Near-zero gradient across bay)"
   },
   "forecast_48h_outlook": {
@@ -308,7 +308,7 @@
     "peak_vehicle_passability": "NO INUNDATION ESTIMATED",
     "hours_at_or_above_action_stage": 0,
     "scenario_range_summary": "Expected peak 3.50 ft (uncalibrated scenario range: 3.27 ft [lower scenario] to 3.77 ft [upper scenario]; depth 0.0\" to 0.0\")",
-    "bay_hydraulic_slope_summary": "Current Bay Gradient: +0.12 ft (Equilibrium (Near-zero gradient across bay))",
+    "bay_hydraulic_slope_summary": "Current Bay Gradient: +0.13 ft (Equilibrium (Near-zero gradient across bay))",
     "advisory_summary": "NO FLOODING EXPECTED: Water levels will remain inside normal tidal ditches and marsh channels."
   },
   "forecast_hourly_timeline": [
@@ -7283,7 +7283,7 @@
   },
   "official_nws_alerts": {
     "available": true,
-    "retrieved_at_utc": "2026-12-23T04:18:04.087339+00:00",
+    "retrieved_at_utc": "2026-12-23T04:33:07.029404+00:00",
     "alerts": [],
     "source": "https://www.weather.gov/akq/"
   },
@@ -7291,23 +7291,23 @@
   "fort_monroe": {
     "station": "FTMV2 / USGS 0204289994",
     "role": "evaluation_only",
-    "observation_time_utc": "2026-12-23T03:30:00+00:00",
-    "received_at_utc": "2026-12-23T03:55:54Z",
-    "elevation_navd88_ft": -0.36,
-    "water_level_mllw_ft": 1.34,
+    "observation_time_utc": "2026-12-23T03:48:00+00:00",
+    "received_at_utc": "2026-12-23T04:10:38Z",
+    "elevation_navd88_ft": -0.59,
+    "water_level_mllw_ft": 1.11,
     "datum_offset_ft": -1.7,
     "fresh": true,
     "model_promoted": false
   },
   "live_verification": {
-    "updated_at_utc": "2026-12-23T04:18:03+00:00",
-    "issued_rows": 8316,
+    "updated_at_utc": "2026-12-23T04:33:06+00:00",
+    "issued_rows": 8322,
     "summary": {
-      "verified_rows": 7850,
-      "nwps_verified_rows": 7850,
-      "overall_operational_mae_ft": 0.3001,
-      "overall_nwps_mae_ft": 0.2875,
-      "overall_skill_delta_ft": -0.0126,
+      "verified_rows": 7868,
+      "nwps_verified_rows": 7868,
+      "overall_operational_mae_ft": 0.2999,
+      "overall_nwps_mae_ft": 0.2874,
+      "overall_skill_delta_ft": -0.0125,
       "overall_skill_improvement_pct": -4.4,
       "high_water_observations": 141,
       "high_water_operational_misses": 12,
@@ -7317,11 +7317,11 @@
       "since_raw_nwps_cutover": {
         "definition": "Rows issued after the October 18, 2026 decision that made raw NOAA NWPS the operational stage (archive rows carrying shadow_adjusted_stage_ft). Earlier rows include the retired wind/hydraulic add-on, so cumulative operational-vs-NWPS scores mix two different forecasts.",
         "first_issue_utc": "2026-10-18T05:17:03+00:00",
-        "verified_rows": 6806,
-        "common_rows": 6806,
-        "operational_mae_ft": 0.3006,
-        "nwps_mae_ft": 0.291,
-        "skill_delta_ft": -0.0097,
+        "verified_rows": 6824,
+        "common_rows": 6824,
+        "operational_mae_ft": 0.3005,
+        "nwps_mae_ft": 0.2908,
+        "skill_delta_ft": -0.0096,
         "skill_improvement_pct": -3.3,
         "high_water_observations": 132,
         "high_water_operational_misses": 12,
@@ -7334,12 +7334,12 @@
     "results": [
       {
         "lead_hours": 1,
-        "n": 1332,
-        "mae_ft": 0.27827327327327317,
-        "nwps_n": 1332,
-        "nwps_mae_ft": 0.26539789789789786,
-        "skill_delta_ft": -0.0129,
-        "skill_improvement_pct": -4.9,
+        "n": 1336,
+        "mae_ft": 0.2781886227544909,
+        "nwps_n": 1336,
+        "nwps_mae_ft": 0.2653517964071856,
+        "skill_delta_ft": -0.0128,
+        "skill_improvement_pct": -4.8,
         "high_water_n": 21,
         "high_water_mae_ft": 0.19428571428571428,
         "nwps_high_water_mae_ft": 0.19428571428571428,
@@ -7350,10 +7350,10 @@
       },
       {
         "lead_hours": 3,
-        "n": 1329,
-        "mae_ft": 0.2893303235515422,
-        "nwps_n": 1329,
-        "nwps_mae_ft": 0.27589164785553055,
+        "n": 1333,
+        "mae_ft": 0.289362340585146,
+        "nwps_n": 1333,
+        "nwps_mae_ft": 0.2759639909977496,
         "skill_delta_ft": -0.0134,
         "skill_improvement_pct": -4.9,
         "high_water_n": 17,
@@ -7366,10 +7366,10 @@
       },
       {
         "lead_hours": 6,
-        "n": 1327,
-        "mae_ft": 0.28902034664657045,
-        "nwps_n": 1327,
-        "nwps_mae_ft": 0.27721175584024094,
+        "n": 1329,
+        "mae_ft": 0.28903686982693677,
+        "nwps_n": 1329,
+        "nwps_mae_ft": 0.2772460496613994,
         "skill_delta_ft": -0.0118,
         "skill_improvement_pct": -4.3,
         "high_water_n": 19,
@@ -7382,10 +7382,10 @@
       },
       {
         "lead_hours": 12,
-        "n": 1325,
-        "mae_ft": 0.2987547169811312,
-        "nwps_n": 1325,
-        "nwps_mae_ft": 0.28635471698113146,
+        "n": 1327,
+        "mae_ft": 0.29860587792011967,
+        "nwps_n": 1327,
+        "nwps_mae_ft": 0.2862245666917853,
         "skill_delta_ft": -0.0124,
         "skill_improvement_pct": -4.3,
         "high_water_n": 29,
@@ -7398,10 +7398,10 @@
       },
       {
         "lead_hours": 24,
-        "n": 1300,
-        "mae_ft": 0.3111461538461537,
-        "nwps_n": 1300,
-        "nwps_mae_ft": 0.29752307692307656,
+        "n": 1302,
+        "mae_ft": 0.31097542242703513,
+        "nwps_n": 1302,
+        "nwps_mae_ft": 0.29737327188940055,
         "skill_delta_ft": -0.0136,
         "skill_improvement_pct": -4.6,
         "high_water_n": 33,
@@ -7414,10 +7414,10 @@
       },
       {
         "lead_hours": 48,
-        "n": 1237,
-        "mae_ft": 0.3366127728375091,
-        "nwps_n": 1237,
-        "nwps_mae_ft": 0.3255052546483419,
+        "n": 1241,
+        "mae_ft": 0.3361724415793705,
+        "nwps_n": 1241,
+        "nwps_mae_ft": 0.3251007252215946,
         "skill_delta_ft": -0.0111,
         "skill_improvement_pct": -3.4,
         "high_water_n": 22,
