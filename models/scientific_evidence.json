@@ -6,9 +6,9 @@
     "geographic_coordinates": "37.420183, -76.40655",
     "datum_offset_navd88_to_mllw": -1.64,
     "publication_scope": "Aggregate benchmark statistics; raw observer records and notebook images are private.",
-    "refreshed_at_utc": "2026-12-26 10:18:07 UTC",
+    "refreshed_at_utc": "2026-12-26 10:48:03 UTC",
     "observation_statistics_as_of_utc": "2026-12-09 01:50:10 UTC",
-    "live_verification_updated_at_utc": "2026-12-26T10:18:05+00:00"
+    "live_verification_updated_at_utc": "2026-12-26T10:48:01+00:00"
   },
   "dataset_characteristics": {
     "total_observations": 217,
@@ -279,14 +279,14 @@
   ],
   "prospective_verification": {
     "source": "models/live_verification.json",
-    "updated_at_utc": "2026-12-26T10:18:05+00:00",
-    "issued_rows": 9570,
+    "updated_at_utc": "2026-12-26T10:48:01+00:00",
+    "issued_rows": 9576,
     "summary": {
-      "verified_rows": 9132,
-      "nwps_verified_rows": 9132,
-      "overall_operational_mae_ft": 0.3253,
-      "overall_nwps_mae_ft": 0.3273,
-      "overall_skill_delta_ft": 0.002,
+      "verified_rows": 9144,
+      "nwps_verified_rows": 9144,
+      "overall_operational_mae_ft": 0.3258,
+      "overall_nwps_mae_ft": 0.3278,
+      "overall_skill_delta_ft": 0.0021,
       "overall_skill_improvement_pct": 0.6,
       "high_water_observations": 141,
       "high_water_operational_misses": 12,
@@ -296,10 +296,10 @@
       "since_raw_nwps_cutover": {
         "definition": "Rows issued after the October 18, 2026 decision that made raw NOAA NWPS the operational stage (archive rows carrying shadow_adjusted_stage_ft). Earlier rows include the retired wind/hydraulic add-on, so cumulative operational-vs-NWPS scores mix two different forecasts.",
         "first_issue_utc": "2026-10-18T05:17:03+00:00",
-        "verified_rows": 8088,
-        "common_rows": 8088,
-        "operational_mae_ft": 0.329,
-        "nwps_mae_ft": 0.3354,
+        "verified_rows": 8100,
+        "common_rows": 8100,
+        "operational_mae_ft": 0.3296,
+        "nwps_mae_ft": 0.3359,
         "skill_delta_ft": 0.0064,
         "skill_improvement_pct": 1.9,
         "high_water_observations": 132,
