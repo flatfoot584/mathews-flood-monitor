@@ -1,113 +1,113 @@
 {
-  "status_generated_at_local": "2026-12-27 05:48:04 EST",
-  "status_generated_at_utc": "2026-12-27 10:48:04 UTC",
+  "status_generated_at_local": "2026-12-27 06:03:11 EST",
+  "status_generated_at_utc": "2026-12-27 11:03:11 UTC",
   "source_health": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8637689&product=wind&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-27T11:03:09.744477+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8637689&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-27T11:03:09.748230+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8637689&product=air_pressure&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-27T11:03:09.792904+00:00",
+      "required": false
+    },
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8637689&product=air_temperature&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+      "available": true,
+      "cached": false,
+      "retrieved_at_utc": "2026-12-27T11:03:09.794882+00:00",
+      "required": false
+    },
     "https://api.water.noaa.gov/nwps/v1/gauges/WRVV2/stageflow/forecast": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.116427+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:09.799067+00:00",
       "required": true
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8637689&product=air_temperature&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261227%2011:03&end_date=20261230%2011:03&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.118645+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.068396+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8637689&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.142520+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.079248+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8637689&product=air_pressure&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8636580&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.223279+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.125964+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261227%2011:03&end_date=20261230%2011:03&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.440837+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.144336+00:00",
       "required": false
     },
-    "https://api.water.noaa.gov/nwps/v1/gauges/WRVV2/stageflow/observed": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.501908+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.147126+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8636580&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8638610&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.615735+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.345601+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261227%2010:48&end_date=20261230%2010:48&station=8637689&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2009:03&end_date=20261227%2011:03&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.640934+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.361231+00:00",
       "required": false
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261227%2011:03&end_date=20261230%2011:03&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.656614+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261227%2010:48&end_date=20261230%2010:48&station=8636580&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.845250+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8638610&product=water_level&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.875668+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261227%2010:48&end_date=20261230%2010:48&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:03.974692+00:00",
-      "required": false
-    },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8638610&product=predictions&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
-      "available": true,
-      "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:04.007716+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.393261+00:00",
       "required": false
     },
     "https://api.weather.gov/gridpoints/AKQ/80,76": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:04.158687+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.537347+00:00",
       "required": true
     },
     "https://api.weather.gov/gridpoints/AKQ/80,76/forecast/hourly": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:04.199260+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.560431+00:00",
       "required": true
     },
-    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261225%2008:48&end_date=20261227%2010:48&station=8637689&product=wind&datum=mllw&units=english&time_zone=gmt&application=MathewsFloodStudy&format=json": {
+    "https://api.water.noaa.gov/nwps/v1/gauges/WRVV2/stageflow/observed": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:04.221866+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:10.786555+00:00",
       "required": false
     },
     "https://api.water.noaa.gov/nwps/v1/gauges/FTMV2/stageflow/observed": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:04.439209+00:00",
+      "retrieved_at_utc": "2026-12-27T11:03:11.145236+00:00",
       "required": false
     },
     "https://api.weather.gov/alerts/active?point=37.420183,-76.406550": {
       "available": true,
       "cached": false,
-      "retrieved_at_utc": "2026-12-27T10:48:05.042496+00:00"
+      "retrieved_at_utc": "2026-12-27T11:03:11.467847+00:00"
     }
   },
   "alerting_enabled": true,
@@ -115,10 +115,10 @@
   "system_location": "Mathews County, Virginia (Ware River / Mobjack Bay Basin)",
   "data_quality_flags": [],
   "current_conditions": {
-    "observation_timestamp_local": "2026-12-27 05:15:00 EST",
-    "ware_river_stage_mllw_ft": -0.66,
-    "ware_river_stage_navd88_ft": -2.3,
-    "stage_trend_3h_ft_per_hr": -0.3,
+    "observation_timestamp_local": "2026-12-27 05:45:00 EST",
+    "ware_river_stage_mllw_ft": -0.53,
+    "ware_river_stage_navd88_ft": -2.17,
+    "stage_trend_3h_ft_per_hr": -0.182,
     "action_stage_threshold_ft": 4.0,
     "flood_inundation_threshold_ft": 3.99,
     "estimated_local_flood_depth_in": 0.0,
@@ -273,23 +273,23 @@
         "description": "Western community boundary lane. Elevated ridge terrain."
       }
     },
-    "yorktown_wind_speed_mph": 7.38,
-    "yorktown_wind_dir_deg": 194.0,
-    "yorktown_wind_dir_cardinal": "SSW",
-    "yorktown_wind_gust_mph": 9.17,
-    "along_bay_wind_vector_mph": -7.34,
-    "cross_bay_wind_vector_mph": 0.77,
-    "yorktown_baro_pressure_mb": 1027.6,
-    "yorktown_air_temp_f": 39.9,
-    "yorktown_water_level_mllw_ft": -0.623,
+    "yorktown_wind_speed_mph": 5.81,
+    "yorktown_wind_dir_deg": 187.0,
+    "yorktown_wind_dir_cardinal": "S",
+    "yorktown_wind_gust_mph": 8.5,
+    "along_bay_wind_vector_mph": -5.66,
+    "cross_bay_wind_vector_mph": 1.31,
+    "yorktown_baro_pressure_mb": 1027.5,
+    "yorktown_air_temp_f": 39.7,
+    "yorktown_water_level_mllw_ft": -0.594,
     "yorktown_storm_surge_residual_ft": -0.25,
-    "windmill_point_water_level_mllw_ft": -0.118,
-    "windmill_point_storm_surge_residual_ft": 0.07,
-    "sewells_point_water_level_mllw_ft": -0.771,
-    "sewells_point_pred_tide_ft": -0.435,
-    "sewells_point_storm_surge_residual_ft": -0.31,
-    "bay_hydraulic_gradient_ft": 0.38,
-    "bay_hydraulic_slope_ft_per_mile": 0.00823,
+    "windmill_point_water_level_mllw_ft": -0.135,
+    "windmill_point_storm_surge_residual_ft": 0.09,
+    "sewells_point_water_level_mllw_ft": -0.725,
+    "sewells_point_pred_tide_ft": -0.378,
+    "sewells_point_storm_surge_residual_ft": -0.32,
+    "bay_hydraulic_gradient_ft": 0.41,
+    "bay_hydraulic_slope_ft_per_mile": 0.00887,
     "bay_hydraulic_pressure_direction": "Southward Inflow Head (North Bay surge forcing water into Mobjack Bay)"
   },
   "forecast_48h_outlook": {
@@ -302,13 +302,13 @@
     "peak_estimated_flood_depth_q90_in": 0.47,
     "peak_risk_tier": 1,
     "peak_risk_label": "Tier 1 (Nuisance / Low spots wet)",
-    "peak_depth_time_local": "2026-12-27 05:00:00 EST",
+    "peak_depth_time_local": "2026-12-27 06:00:00 EST",
     "peak_hazard_time_local": "2026-12-28 11:00:00 EST",
     "peak_vehicle_passability_code": "YELLOW",
     "peak_vehicle_passability": "LOW-SPOT FLOODING ESTIMATED",
     "hours_at_or_above_action_stage": 0,
     "scenario_range_summary": "Expected peak 3.70 ft (uncalibrated scenario range: 3.41 ft [lower scenario] to 4.03 ft [upper scenario]; depth 0.0\" to 0.5\")",
-    "bay_hydraulic_slope_summary": "Current Bay Gradient: +0.38 ft (Southward Inflow Head (North Bay surge forcing water into Mobjack Bay))",
+    "bay_hydraulic_slope_summary": "Current Bay Gradient: +0.41 ft (Southward Inflow Head (North Bay surge forcing water into Mobjack Bay))",
     "advisory_summary": "FLOODING ADVISORY: Potential Tier 1 (Nuisance / Low spots wet) with up to 0.0 inches of water expected around 2026-12-28 12:00:00 EST."
   },
   "forecast_hourly_timeline": [
@@ -316,153 +316,11 @@
       "weather_available": true,
       "precipitation_available": true,
       "forecast_source": "nwps",
-      "timestamp_utc": "2026-12-27 10:00:00 UTC",
-      "timestamp_local": "2026-12-27 05:00:00 EST",
+      "timestamp_utc": "2026-12-27 11:00:00 UTC",
+      "timestamp_local": "2026-12-27 06:00:00 EST",
       "forecast_stage_q10_ft": 0.32,
       "forecast_stage_mllw_ft": 0.5,
       "forecast_stage_q90_ft": 0.72,
-      "nwps_raw_stage_ft": -0.7,
-      "shadow_adjusted_stage_ft": 0.5,
-      "compound_flood_depth_q10_in": 0.0,
-      "compound_flood_depth_in": 0.0,
-      "compound_flood_depth_q90_in": 0.0,
-      "tidal_depth_in": 0.0,
-      "pluvial_trapped_depth_in": 0.0,
-      "rain_forecast_hourly_in": 0.0,
-      "rain_rolling_6h_in": 0.0,
-      "bay_hydraulic_gradient_ft": -0.01,
-      "risk_tier": 0,
-      "risk_label": "Tier 0 (No modeled inundation)",
-      "community_streets": {
-        "Bayshore Avenue": {
-          "name": "Bayshore Avenue",
-          "invert_mllw_ft": 3.75,
-          "invert_navd88_ft": 2.11,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Southern waterfront roadway. West and east dips flood first."
-        },
-        "Julian Street": {
-          "name": "Julian Street",
-          "invert_mllw_ft": 3.78,
-          "invert_navd88_ft": 2.14,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Connects Daniel Ave to Bayshore Ave. Southern culvert dips to 3.78 ft."
-        },
-        "Mobjack Street": {
-          "name": "Mobjack Street",
-          "invert_mllw_ft": 3.82,
-          "invert_navd88_ft": 2.18,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Connects Daniel Ave / River Rd to Bayshore Ave. South end dips near waterfront."
-        },
-        "Daniel Avenue": {
-          "name": "Daniel Avenue",
-          "invert_mllw_ft": 4.4,
-          "invert_navd88_ft": 2.76,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Central community spine & Observation Benchmark (4.40' MLLW / 2.76' NAVD88). Roadside ditch culvert dips to 3.88' MLLW."
-        },
-        "Allview Street": {
-          "name": "Allview Street",
-          "invert_mllw_ft": 4.13,
-          "invert_navd88_ft": 2.49,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Interior western cross street. Shallow puddling begins above 4.13 ft."
-        },
-        "River Road (at Daniel Ave)": {
-          "name": "River Road (at Daniel Ave)",
-          "invert_mllw_ft": 3.59,
-          "invert_navd88_ft": 1.95,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Northern shoreline access road. Critical intersection at Daniel Ave dips ~2 inches lower than Bayshore (3.59' MLLW / 1.95' NAVD88); floods first during high tides."
-        },
-        "River Road (North Ridge)": {
-          "name": "River Road (North Ridge)",
-          "invert_mllw_ft": 4.53,
-          "invert_navd88_ft": 2.89,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "River Rd elevated northern ridge (4.53' MLLW / 2.89' NAVD88). Sits high along residential pads; remains passable during moderate tides."
-        },
-        "Hobday Street": {
-          "name": "Hobday Street",
-          "invert_mllw_ft": 4.22,
-          "invert_navd88_ft": 2.58,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Interior cross street between Daniel Ave and Bayshore Ave."
-        },
-        "New Little Street": {
-          "name": "New Little Street",
-          "invert_mllw_ft": 4.23,
-          "invert_navd88_ft": 2.59,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Interior cross street. Rises towards Daniel Ave northern ridge."
-        },
-        "Matthews Street": {
-          "name": "Matthews Street",
-          "invert_mllw_ft": 3.75,
-          "invert_navd88_ft": 2.11,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "North residential access off Daniel Ave. Entrance dips to match Bayshore flood levels (3.75' MLLW / 2.11' NAVD88)."
-        },
-        "Bunny Rabbit Lane": {
-          "name": "Bunny Rabbit Lane",
-          "invert_mllw_ft": 4.45,
-          "invert_navd88_ft": 2.81,
-          "depth_in": 0.0,
-          "status": "No tidal flooding estimated",
-          "code": "GREEN",
-          "description": "Western community boundary lane. Elevated ridge terrain."
-        }
-      },
-      "vehicle_passability_code": "GREEN",
-      "vehicle_passability": "NO INUNDATION ESTIMATED",
-      "vehicle_passability_desc": "No modeled standing water on community streets or driveway. Check actual conditions before travel.",
-      "sector_ditches_depth_in": 0.0,
-      "sector_road_depth_in": 0.0,
-      "sector_driveway_depth_in": 0.0,
-      "sector_yard_depth_in": 0.0,
-      "sector_garage_depth_in": 0.0,
-      "nws_wind_speed_mph": 2.0,
-      "nws_wind_dir_deg": 225.0,
-      "nws_wind_cardinal": "SW",
-      "along_bay_wind_mph": -1.81,
-      "cross_bay_wind_mph": -0.85,
-      "nws_short_forecast": "Mostly Cloudy",
-      "nws_temp_f": 33,
-      "nws_pop_pct": 0,
-      "yorktown_pred_tide_ft": -0.346,
-      "windmill_pred_tide_ft": -0.229,
-      "sewells_pred_tide_ft": -0.408
-    },
-    {
-      "weather_available": true,
-      "precipitation_available": true,
-      "forecast_source": "nwps",
-      "timestamp_utc": "2026-12-27 11:00:00 UTC",
-      "timestamp_local": "2026-12-27 06:00:00 EST",
-      "forecast_stage_q10_ft": 0.3,
-      "forecast_stage_mllw_ft": 0.5,
-      "forecast_stage_q90_ft": 0.74,
       "nwps_raw_stage_ft": -0.5,
       "shadow_adjusted_stage_ft": 0.5,
       "compound_flood_depth_q10_in": 0.0,
@@ -744,9 +602,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-27 13:00:00 UTC",
       "timestamp_local": "2026-12-27 08:00:00 EST",
-      "forecast_stage_q10_ft": 0.89,
+      "forecast_stage_q10_ft": 0.9,
       "forecast_stage_mllw_ft": 1.1,
-      "forecast_stage_q90_ft": 1.35,
+      "forecast_stage_q90_ft": 1.34,
       "nwps_raw_stage_ft": 1.1,
       "shadow_adjusted_stage_ft": 1.08,
       "compound_flood_depth_q10_in": 0.0,
@@ -1028,9 +886,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-27 15:00:00 UTC",
       "timestamp_local": "2026-12-27 10:00:00 EST",
-      "forecast_stage_q10_ft": 2.18,
+      "forecast_stage_q10_ft": 2.19,
       "forecast_stage_mllw_ft": 2.4,
-      "forecast_stage_q90_ft": 2.66,
+      "forecast_stage_q90_ft": 2.65,
       "nwps_raw_stage_ft": 2.4,
       "shadow_adjusted_stage_ft": 2.38,
       "compound_flood_depth_q10_in": 0.0,
@@ -1454,9 +1312,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-27 18:00:00 UTC",
       "timestamp_local": "2026-12-27 13:00:00 EST",
-      "forecast_stage_q10_ft": 1.87,
+      "forecast_stage_q10_ft": 1.88,
       "forecast_stage_mllw_ft": 2.1,
-      "forecast_stage_q90_ft": 2.37,
+      "forecast_stage_q90_ft": 2.36,
       "nwps_raw_stage_ft": 2.1,
       "shadow_adjusted_stage_ft": 2.07,
       "compound_flood_depth_q10_in": 0.0,
@@ -2022,9 +1880,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-27 22:00:00 UTC",
       "timestamp_local": "2026-12-27 17:00:00 EST",
-      "forecast_stage_q10_ft": 0.26,
+      "forecast_stage_q10_ft": 0.27,
       "forecast_stage_mllw_ft": 0.5,
-      "forecast_stage_q90_ft": 0.78,
+      "forecast_stage_q90_ft": 0.77,
       "nwps_raw_stage_ft": 0.1,
       "shadow_adjusted_stage_ft": 0.5,
       "compound_flood_depth_q10_in": 0.0,
@@ -2590,9 +2448,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-28 02:00:00 UTC",
       "timestamp_local": "2026-12-27 21:00:00 EST",
-      "forecast_stage_q10_ft": 1.25,
+      "forecast_stage_q10_ft": 1.26,
       "forecast_stage_mllw_ft": 1.5,
-      "forecast_stage_q90_ft": 1.79,
+      "forecast_stage_q90_ft": 1.78,
       "nwps_raw_stage_ft": 1.5,
       "shadow_adjusted_stage_ft": 1.64,
       "compound_flood_depth_q10_in": 0.0,
@@ -3868,9 +3726,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-28 11:00:00 UTC",
       "timestamp_local": "2026-12-28 06:00:00 EST",
-      "forecast_stage_q10_ft": 1.42,
+      "forecast_stage_q10_ft": 1.43,
       "forecast_stage_mllw_ft": 1.7,
-      "forecast_stage_q90_ft": 2.02,
+      "forecast_stage_q90_ft": 2.01,
       "nwps_raw_stage_ft": 1.7,
       "shadow_adjusted_stage_ft": 2.26,
       "compound_flood_depth_q10_in": 0.0,
@@ -4294,9 +4152,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-28 14:00:00 UTC",
       "timestamp_local": "2026-12-28 09:00:00 EST",
-      "forecast_stage_q10_ft": 2.21,
+      "forecast_stage_q10_ft": 2.22,
       "forecast_stage_mllw_ft": 2.5,
-      "forecast_stage_q90_ft": 2.83,
+      "forecast_stage_q90_ft": 2.82,
       "nwps_raw_stage_ft": 2.5,
       "shadow_adjusted_stage_ft": 2.7,
       "compound_flood_depth_q10_in": 0.0,
@@ -6282,9 +6140,9 @@
       "forecast_source": "nwps",
       "timestamp_utc": "2026-12-29 04:00:00 UTC",
       "timestamp_local": "2026-12-28 23:00:00 EST",
-      "forecast_stage_q10_ft": 1.51,
+      "forecast_stage_q10_ft": 1.52,
       "forecast_stage_mllw_ft": 1.8,
-      "forecast_stage_q90_ft": 2.13,
+      "forecast_stage_q90_ft": 2.12,
       "nwps_raw_stage_ft": 1.8,
       "shadow_adjusted_stage_ft": 1.76,
       "compound_flood_depth_q10_in": 0.0,
@@ -7269,6 +7127,148 @@
       "yorktown_pred_tide_ft": 0.178,
       "windmill_pred_tide_ft": 0.407,
       "sewells_pred_tide_ft": 0.063
+    },
+    {
+      "weather_available": true,
+      "precipitation_available": true,
+      "forecast_source": "nwps",
+      "timestamp_utc": "2026-12-29 11:00:00 UTC",
+      "timestamp_local": "2026-12-29 06:00:00 EST",
+      "forecast_stage_q10_ft": 0.21,
+      "forecast_stage_mllw_ft": 0.5,
+      "forecast_stage_q90_ft": 0.83,
+      "nwps_raw_stage_ft": 0.5,
+      "shadow_adjusted_stage_ft": 0.5,
+      "compound_flood_depth_q10_in": 0.0,
+      "compound_flood_depth_in": 0.0,
+      "compound_flood_depth_q90_in": 0.0,
+      "tidal_depth_in": 0.0,
+      "pluvial_trapped_depth_in": 0.0,
+      "rain_forecast_hourly_in": 0.0,
+      "rain_rolling_6h_in": 0.0,
+      "bay_hydraulic_gradient_ft": 0.01,
+      "risk_tier": 0,
+      "risk_label": "Tier 0 (No modeled inundation)",
+      "community_streets": {
+        "Bayshore Avenue": {
+          "name": "Bayshore Avenue",
+          "invert_mllw_ft": 3.75,
+          "invert_navd88_ft": 2.11,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Southern waterfront roadway. West and east dips flood first."
+        },
+        "Julian Street": {
+          "name": "Julian Street",
+          "invert_mllw_ft": 3.78,
+          "invert_navd88_ft": 2.14,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Connects Daniel Ave to Bayshore Ave. Southern culvert dips to 3.78 ft."
+        },
+        "Mobjack Street": {
+          "name": "Mobjack Street",
+          "invert_mllw_ft": 3.82,
+          "invert_navd88_ft": 2.18,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Connects Daniel Ave / River Rd to Bayshore Ave. South end dips near waterfront."
+        },
+        "Daniel Avenue": {
+          "name": "Daniel Avenue",
+          "invert_mllw_ft": 4.4,
+          "invert_navd88_ft": 2.76,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Central community spine & Observation Benchmark (4.40' MLLW / 2.76' NAVD88). Roadside ditch culvert dips to 3.88' MLLW."
+        },
+        "Allview Street": {
+          "name": "Allview Street",
+          "invert_mllw_ft": 4.13,
+          "invert_navd88_ft": 2.49,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Interior western cross street. Shallow puddling begins above 4.13 ft."
+        },
+        "River Road (at Daniel Ave)": {
+          "name": "River Road (at Daniel Ave)",
+          "invert_mllw_ft": 3.59,
+          "invert_navd88_ft": 1.95,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Northern shoreline access road. Critical intersection at Daniel Ave dips ~2 inches lower than Bayshore (3.59' MLLW / 1.95' NAVD88); floods first during high tides."
+        },
+        "River Road (North Ridge)": {
+          "name": "River Road (North Ridge)",
+          "invert_mllw_ft": 4.53,
+          "invert_navd88_ft": 2.89,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "River Rd elevated northern ridge (4.53' MLLW / 2.89' NAVD88). Sits high along residential pads; remains passable during moderate tides."
+        },
+        "Hobday Street": {
+          "name": "Hobday Street",
+          "invert_mllw_ft": 4.22,
+          "invert_navd88_ft": 2.58,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Interior cross street between Daniel Ave and Bayshore Ave."
+        },
+        "New Little Street": {
+          "name": "New Little Street",
+          "invert_mllw_ft": 4.23,
+          "invert_navd88_ft": 2.59,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Interior cross street. Rises towards Daniel Ave northern ridge."
+        },
+        "Matthews Street": {
+          "name": "Matthews Street",
+          "invert_mllw_ft": 3.75,
+          "invert_navd88_ft": 2.11,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "North residential access off Daniel Ave. Entrance dips to match Bayshore flood levels (3.75' MLLW / 2.11' NAVD88)."
+        },
+        "Bunny Rabbit Lane": {
+          "name": "Bunny Rabbit Lane",
+          "invert_mllw_ft": 4.45,
+          "invert_navd88_ft": 2.81,
+          "depth_in": 0.0,
+          "status": "No tidal flooding estimated",
+          "code": "GREEN",
+          "description": "Western community boundary lane. Elevated ridge terrain."
+        }
+      },
+      "vehicle_passability_code": "GREEN",
+      "vehicle_passability": "NO INUNDATION ESTIMATED",
+      "vehicle_passability_desc": "No modeled standing water on community streets or driveway. Check actual conditions before travel.",
+      "sector_ditches_depth_in": 0.0,
+      "sector_road_depth_in": 0.0,
+      "sector_driveway_depth_in": 0.0,
+      "sector_yard_depth_in": 0.0,
+      "sector_garage_depth_in": 0.0,
+      "nws_wind_speed_mph": 3.0,
+      "nws_wind_dir_deg": 270.0,
+      "nws_wind_cardinal": "W",
+      "along_bay_wind_mph": -1.03,
+      "cross_bay_wind_mph": -2.82,
+      "nws_short_forecast": "Sunny",
+      "nws_temp_f": 34,
+      "nws_pop_pct": 0,
+      "yorktown_pred_tide_ft": -0.082,
+      "windmill_pred_tide_ft": 0.131,
+      "sewells_pred_tide_ft": -0.183
     }
   ],
   "data_quality": {
@@ -7283,7 +7283,7 @@
   },
   "official_nws_alerts": {
     "available": true,
-    "retrieved_at_utc": "2026-12-27T10:48:05.042496+00:00",
+    "retrieved_at_utc": "2026-12-27T11:03:11.467847+00:00",
     "alerts": [
       {
         "event": "High Wind Watch",
@@ -7306,17 +7306,17 @@
   "fort_monroe": {
     "station": "FTMV2 / USGS 0204289994",
     "role": "evaluation_only",
-    "observation_time_utc": "2026-12-27T10:00:00+00:00",
-    "received_at_utc": "2026-12-27T10:25:46Z",
-    "elevation_navd88_ft": -2.5,
-    "water_level_mllw_ft": -0.8,
+    "observation_time_utc": "2026-12-27T10:30:00+00:00",
+    "received_at_utc": "2026-12-27T10:55:49Z",
+    "elevation_navd88_ft": -2.45,
+    "water_level_mllw_ft": -0.75,
     "datum_offset_ft": -1.7,
     "fresh": true,
     "model_promoted": false
   },
   "live_verification": {
-    "updated_at_utc": "2026-12-27T10:48:04+00:00",
-    "issued_rows": 10080,
+    "updated_at_utc": "2026-12-27T11:03:11+00:00",
+    "issued_rows": 10086,
     "summary": {
       "verified_rows": 9557,
       "nwps_verified_rows": 9557,
