@@ -6,9 +6,9 @@
     "geographic_coordinates": "37.420183, -76.40655",
     "datum_offset_navd88_to_mllw": -1.64,
     "publication_scope": "Aggregate benchmark statistics; raw observer records and notebook images are private.",
-    "refreshed_at_utc": "2026-12-29 17:18:04 UTC",
+    "refreshed_at_utc": "2026-12-29 17:33:04 UTC",
     "observation_statistics_as_of_utc": "2026-12-09 01:50:10 UTC",
-    "live_verification_updated_at_utc": "2026-12-29T17:18:03+00:00"
+    "live_verification_updated_at_utc": "2026-12-29T17:33:02+00:00"
   },
   "dataset_characteristics": {
     "total_observations": 217,
@@ -279,11 +279,11 @@
   ],
   "prospective_verification": {
     "source": "models/live_verification.json",
-    "updated_at_utc": "2026-12-29T17:18:03+00:00",
-    "issued_rows": 11142,
+    "updated_at_utc": "2026-12-29T17:33:02+00:00",
+    "issued_rows": 11148,
     "summary": {
-      "verified_rows": 10668,
-      "nwps_verified_rows": 10668,
+      "verified_rows": 10683,
+      "nwps_verified_rows": 10683,
       "overall_operational_mae_ft": 0.3373,
       "overall_nwps_mae_ft": 0.3232,
       "overall_skill_delta_ft": -0.0141,
@@ -296,9 +296,9 @@
       "since_raw_nwps_cutover": {
         "definition": "Rows issued after the October 18, 2026 decision that made raw NOAA NWPS the operational stage (archive rows carrying shadow_adjusted_stage_ft). Earlier rows include the retired wind/hydraulic add-on, so cumulative operational-vs-NWPS scores mix two different forecasts.",
         "first_issue_utc": "2026-10-18T05:17:03+00:00",
-        "verified_rows": 9624,
-        "common_rows": 9624,
-        "operational_mae_ft": 0.3418,
+        "verified_rows": 9639,
+        "common_rows": 9639,
+        "operational_mae_ft": 0.3417,
         "nwps_mae_ft": 0.3295,
         "skill_delta_ft": -0.0122,
         "skill_improvement_pct": -3.7,
